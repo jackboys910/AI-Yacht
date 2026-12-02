@@ -833,13 +833,27 @@ suggestions: {
     noteSaved: "Note saved.",
     statusChanged: "Status changed.",
 
-    createTrip: "Create a trip from this idea",
+    approve: "Approve and create the trip",
     createTripHint:
-      "Makes a draft with the fields carried across, in the language it was written in. " +
-      "The other language, the dates and the photos are still yours to fill in.",
+      "Makes a draft in Trips with the fields and the photographs carried across, " +
+      "in the language they were written in, and writes to the author: their idea " +
+      "is accepted and the panel is where they fill the rest in. The dates are yours to set.",
+    photosCarried: (count: number) =>
+      count === 1 ? "One photograph carried across." : `${count} photographs carried across.`,
+    inviteSent: (to: string) => `The author has been written to at ${to}.`,
+    inviteNotSent:
+      "The letter to the author did not go out — send it from the trip, under “Organizer”.",
+    carryPhotos: "Carry the photographs over",
+    carryPhotosHint:
+      "This trip was made before photographs were carried across, and it has none. " +
+      "They go to the first screen; the cover is the first of them.",
+    noPhotosToCarry: "There is nothing to carry: the idea has no uploaded photographs.",
     creating: "Creating…",
     openTrip: "Open the trip",
     alreadyCreated: "A trip has already been made from this idea.",
+    tripGone:
+      "The trip made from this idea has been deleted. Approving it again makes " +
+      "a new one, photographs and all.",
     created: "A draft was created. The idea is now marked approved.",
 
     deleteIdea: "Delete the idea",

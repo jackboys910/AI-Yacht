@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import type { StoredImage } from "@/lib/content/types";
 import { UnsupportedImageError } from "@/lib/images/compress";
 import { uploadImage, type UploadStage } from "@/lib/firebase/storage";
@@ -20,6 +20,19 @@ import { useAdmin, type AdminCopy } from "./i18n";
  * empty `storagePath`, which marks it as one we did not upload and must never
  * delete.
  */
+
+/**
+ * Where an upload from this part of the panel is put.
+ *
+ * A context rather than a prop because the field is four levels below the
+ * form that knows the answer, and the answer is the same for all of them.
+ * Unset — interests, people, settings — means the shared `images/` folder.
+ * A trip sets its own folder, which is what lets its organizer upload at all;
+ * see storage.rules.
+ */
+const UploadFolder = createContext<string | undefined>(undefined);
+
+export const UploadFolderProvider = UploadFolder.Provider;
 export function ImageField({
   id,
   label,
@@ -36,6 +49,7 @@ export function ImageField({
   previewClass?: string;
 }) {
   const { locale, t } = useAdmin();
+  const folder = useContext(UploadFolder);
   const fileInput = useRef<HTMLInputElement>(null);
   const [stage, setStage] = useState<UploadStage | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +59,7 @@ export function ImageField({
   async function upload(file: File) {
     setError(null);
     try {
-      const image = await uploadImage(file, value?.alt, setStage);
+      const image = await uploadImage(file, value?.alt, setStage, folder);
       onChange(image);
     } catch (cause) {
       setError(

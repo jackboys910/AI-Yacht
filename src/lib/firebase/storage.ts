@@ -29,8 +29,16 @@ function storage(): FirebaseStorage {
   return getStorage(firebaseApp());
 }
 
-/** `images/2026-10/ab12…` — grouped by month so the bucket stays browsable. */
-function newBasePath(): string {
+/**
+ * `images/2026-10/ab12…` — grouped by month so the bucket stays browsable.
+ *
+ * A trip hands in a folder of its own instead (`trips/<id>`), because
+ * `storage.rules` can only let that trip's organizer upload if the trip's id
+ * is in the path. There the month adds nothing: the folder is already one
+ * trip's worth of pictures.
+ */
+function newBasePath(folder?: string): string {
+  if (folder) return `${folder}/${crypto.randomUUID()}`;
   const now = new Date();
   const month = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
   return `images/${month}/${crypto.randomUUID()}`;
@@ -40,12 +48,13 @@ export async function uploadImage(
   file: File,
   alt: Localized<string> = { en: "", ru: "" },
   onStage?: (stage: UploadStage) => void,
+  folder?: string,
 ): Promise<StoredImage> {
   onStage?.("compressing");
   const { full, thumb, extension, contentType } = await compressImage(file);
 
   onStage?.("uploading");
-  const base = newBasePath();
+  const base = newBasePath(folder);
   const fullPath = `${base}-full.${extension}`;
   const thumbPath = `${base}-thumb.${extension}`;
   const metadata = { contentType, cacheControl: "public, max-age=31536000, immutable" };

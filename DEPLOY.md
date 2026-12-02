@@ -493,6 +493,25 @@ branch → **Run**.
 The workflow installs dependencies, lints, builds, checks that `out/index.html`
 exists, and only then deploys.
 
+### The database rules are not part of that deploy
+
+`firestore.rules` and `storage.rules` are not uploaded by the workflow —
+they live in Firebase, not in Cloudflare, and nothing on the runner has the
+right to publish them. When a change touches either file, publish it by hand
+once the deploy is through:
+
+```bash
+npx -y firebase-tools deploy --only firestore:rules,storage --project nazarov-net
+```
+
+The first run opens a browser to sign in. Or, without installing anything:
+**Firebase Console → Firestore Database / Storage → Rules**, paste the file
+from the repository over what is there, **Publish**.
+
+Until that is done the site keeps working on the old rules. What fails is only
+whatever the new rule was meant to allow, and it fails as a permission error —
+"could not save", "this picture was not accepted" — not as a broken page.
+
 ### Changing dependencies: write the lock file with npm 12
 
 The runner installs with `npm ci`, and `npm ci` refuses to run at all if
