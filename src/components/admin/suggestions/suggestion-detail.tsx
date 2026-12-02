@@ -8,9 +8,14 @@ import type {
   SuggestionStatus,
   Trip,
 } from "@/lib/content/types";
-import { patchSuggestion, tripFromSuggestion } from "@/lib/firebase/suggestions";
+import {
+  galleryFromSuggestion,
+  patchSuggestion,
+  tripFromSuggestion,
+} from "@/lib/firebase/suggestions";
 import { deleteSuggestion } from "@/lib/firebase/suggestions";
-import { saveTrip } from "@/lib/firebase/trips";
+import { saveTrip, stripTripIds } from "@/lib/firebase/trips";
+import { sendOrganizerInvite } from "@/lib/organizer-invite";
 import { PrimaryButton, SecondaryButton } from "../fields";
 import { failureText, useAdmin } from "../i18n";
 import { Badge, Banner, StatusBadge } from "./suggestions-view";
@@ -74,23 +79,101 @@ export function SuggestionDetail({
   }
 
   /**
-   * А draft from the idea.
+   * Approving the idea: a draft trip, and the author told about it.
    *
    * Pressing it twice must not make two trips, so the first thing the new trip
    * does is write its id back onto the idea; from then on the button is a link
    * to that trip instead. The status moves to "approved" at the same time —
    * making a trip from an idea *is* approving it, and asking the owner to also
    * remember to change a dropdown is how a queue stops being trustworthy.
+   *
+   * The letter goes by itself, which is the opposite of the rule in the trip
+   * form, where the same letter waits for a button. The difference is that
+   * there an address has merely been typed into a field, and here the owner
+   * has just decided to hand this person a trip. Without the letter nothing
+   * tells them: the panel they have never heard of now holds a trip of
+   * theirs, and they are waiting for an answer that has already been given.
+   *
+   * A letter that fails to send does not undo the approval — the trip is
+   * made, and the trip form has the button for a second attempt.
    */
   async function createTrip() {
     setCreating(true);
     setError(null);
     setNotice(null);
     try {
-      const draft = tripFromSuggestion(suggestion, trips);
+      const gallery = await galleryFromSuggestion(suggestion);
+      const draft = tripFromSuggestion(suggestion, trips, gallery);
       const tripId = await saveTrip(null, draft, trips);
       await patchSuggestion(suggestion.id, { tripId, status: "approved" });
-      setNotice(t.suggestions.created);
+
+      const invite = await sendOrganizerInvite({
+        tripId,
+        locale: suggestion.locale,
+        name: suggestion.name,
+      });
+      setNotice(
+        [
+          t.suggestions.created,
+          gallery.length > 0 ? t.suggestions.photosCarried(gallery.length) : "",
+          invite.kind === "sent"
+            ? t.suggestions.inviteSent(invite.to)
+            : t.suggestions.inviteNotSent,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
+      onChanged();
+    } catch (cause) {
+      setError(failureText(cause, locale, t, t.suggestions.createFailed));
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  /**
+   * The photographs, for a trip that was approved before they were carried
+   * across.
+   *
+   * One trip exists in that state and there is no other way to mend it: the
+   * owner cannot upload what he has never had, and re-approving is not
+   * possible once the trip is made. Shown only while that is the case — an
+   * idea with photographs whose trip has none.
+   */
+  const missingPhotos =
+    madeTrip !== undefined &&
+    madeTrip.gallery.length === 0 &&
+    suggestion.photoLinks.length > 0;
+
+  /**
+   * An idea that remembers a trip nobody can open any more.
+   *
+   * It happens, and it happened here: the first trip made from an idea came
+   * out without its photographs, so it was deleted — and the idea was left
+   * saying "approved", pointing at nothing, with no way back. The id alone is
+   * therefore not taken as proof the trip is there; the trip itself has to be
+   * among the ones loaded. When it is not, the idea goes back to being one
+   * that can be approved, and says why.
+   */
+  const tripGone = Boolean(suggestion.tripId) && madeTrip === undefined;
+
+  async function carryPhotos() {
+    if (!madeTrip) return;
+    setCreating(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const gallery = await galleryFromSuggestion(suggestion);
+      if (gallery.length === 0) {
+        setError(t.suggestions.noPhotosToCarry);
+        return;
+      }
+      await saveTrip(
+        madeTrip.id,
+        { ...stripTripIds(madeTrip), gallery, coverIndex: 0 },
+        trips,
+      );
+      setNotice(t.suggestions.photosCarried(gallery.length));
       onChanged();
     } catch (cause) {
       setError(failureText(cause, locale, t, t.suggestions.createFailed));
@@ -121,6 +204,53 @@ export function SuggestionDetail({
           </p>
         </div>
         <SecondaryButton onClick={onBack}>{t.suggestions.back}</SecondaryButton>
+      </div>
+
+      {/* The decision, at the top where it is found.
+
+          It used to live at the foot of the page, under the note to oneself,
+          labelled "Create a trip from this idea" — and the manager it was
+          written for could not tell how to approve anything: the word was
+          not on the screen and the button was two screens down on a
+          telephone. The reading matter is below it; what the owner came to
+          do is here. */}
+      <div className="mt-4 rounded-xl border border-border bg-card p-4">
+        {madeTrip ? (
+          <>
+            <p className="text-sm text-muted-foreground">{t.suggestions.alreadyCreated}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <PrimaryButton
+                onClick={() => router.push(`/admin/?view=trips&edit=${madeTrip.id}`)}
+              >
+                {madeTrip.title.en.trim()
+                  ? `${t.suggestions.openTrip}: ${madeTrip.title.en}`
+                  : t.suggestions.openTrip}
+              </PrimaryButton>
+              {missingPhotos && (
+                <SecondaryButton disabled={creating || busy} onClick={() => void carryPhotos()}>
+                  {creating ? t.suggestions.creating : t.suggestions.carryPhotos}
+                </SecondaryButton>
+              )}
+            </div>
+            {missingPhotos && (
+              <p className="mt-2 text-xs text-muted-foreground">
+                {t.suggestions.carryPhotosHint}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            {tripGone && (
+              <p className="mb-3 text-sm text-muted-foreground">{t.suggestions.tripGone}</p>
+            )}
+            <PrimaryButton onClick={() => void createTrip()} disabled={creating || busy}>
+              {creating ? t.suggestions.creating : t.suggestions.approve}
+            </PrimaryButton>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {t.suggestions.createTripHint}
+            </p>
+          </>
+        )}
       </div>
 
       <Card title={t.suggestions.idea}>
@@ -237,35 +367,6 @@ export function SuggestionDetail({
           </div>
         </div>
 
-        <div className="border-t border-border pt-5">
-          {suggestion.tripId ? (
-            <>
-              <p className="text-sm text-muted-foreground">
-                {t.suggestions.alreadyCreated}
-              </p>
-              <div className="mt-3">
-                <PrimaryButton
-                  onClick={() =>
-                    router.push(`/admin/?view=trips&edit=${suggestion.tripId}`)
-                  }
-                >
-                  {madeTrip?.title.en?.trim()
-                    ? `${t.suggestions.openTrip}: ${madeTrip.title.en}`
-                    : t.suggestions.openTrip}
-                </PrimaryButton>
-              </div>
-            </>
-          ) : (
-            <>
-              <PrimaryButton onClick={() => void createTrip()} disabled={creating || busy}>
-                {creating ? t.suggestions.creating : t.suggestions.createTrip}
-              </PrimaryButton>
-              <p className="mt-2 text-xs text-muted-foreground">
-                {t.suggestions.createTripHint}
-              </p>
-            </>
-          )}
-        </div>
       </Card>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 pb-10">

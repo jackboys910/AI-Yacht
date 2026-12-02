@@ -20,6 +20,7 @@ import { rebuildSoon } from "@/lib/rebuild";
 import { PrimaryButton, SecondaryButton } from "../fields";
 import { failureText, useAdmin, type AdminCopy } from "../i18n";
 import type { AdminRole } from "../role";
+import { UploadFolderProvider } from "../image-field";
 import { TripForm } from "./trip-form";
 
 /**
@@ -177,22 +178,30 @@ export function TripsView({
     const initial: TripDraft = current ? stripTripIds(current) : blankTrip("");
 
     return (
-      <TripForm
-        // Remounts when switching between trips, so one trip's draft can never
-        // be left in the fields while another is on screen.
-        key={editing}
-        role={role}
-        id={current?.id ?? null}
-        initial={initial}
-        interests={interests}
-        people={people}
-        allTrips={trips}
-        onDone={() => {
-          reload();
-          go(null);
-        }}
-        onCancel={() => go(null)}
-      />
+      /* A saved trip keeps its photographs in a folder named after it. That
+         is what lets the organizer of the trip upload one at all: the rule in
+         storage.rules asks Firestore whose trip it is, and the question needs
+         the trip's id, so the id has to be in the path. A trip that has never
+         been saved has no id — and no organizer either, since only the owner
+         creates one — so its photographs go to the shared folder. */
+      <UploadFolderProvider value={current ? `trips/${current.id}` : undefined}>
+        <TripForm
+          // Remounts when switching between trips, so one trip's draft can
+          // never be left in the fields while another is on screen.
+          key={editing}
+          role={role}
+          id={current?.id ?? null}
+          initial={initial}
+          interests={interests}
+          people={people}
+          allTrips={trips}
+          onDone={() => {
+            reload();
+            go(null);
+          }}
+          onCancel={() => go(null)}
+        />
+      </UploadFolderProvider>
     );
   }
 

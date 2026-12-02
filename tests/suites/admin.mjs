@@ -123,6 +123,35 @@ export async function run({ browser, base, run: report }) {
     /draft|черновик|Create a trip|Создать поездку|Approve|Одобрить/i.test(queue),
     queue.slice(0, 120));
 
+  // The decision, where it can be found. It used to sit under the note to
+  // oneself, two screens down on a telephone, and the manager it was written
+  // for could not tell how to approve an idea at all. So the check is not
+  // "the button exists" but "the button comes before the reading matter".
+  const firstIdea = page.getByRole("button", { name: /^(Open|Открыть)$/ }).first();
+  if (await firstIdea.count()) {
+    await firstIdea.click();
+    await page.waitForTimeout(2500);
+    const order = await page.evaluate(() => {
+      const text = (one) => (one.textContent || "").trim();
+      const decide = [...document.querySelectorAll("button")].find((one) =>
+        /Approve|Одобрить|Open the trip|Открыть поездку/i.test(text(one)));
+      const reading = [...document.querySelectorAll("h3")].find((one) =>
+        /The idea|Идея|Who sent it|Кто прислал/i.test(text(one)));
+      if (!decide || !reading) return null;
+      return {
+        label: text(decide),
+        first: decide.compareDocumentPosition(reading) & Node.DOCUMENT_POSITION_FOLLOWING,
+        hint: /photograph|фотограф/i.test(document.body.textContent || ""),
+      };
+    });
+    report.check("С-08", "решение по идее — выше того, что к ней приложено",
+      Boolean(order?.first), order?.label ?? "кнопки решения нет");
+    report.check("С-08", "сказано, что фотографии перенесутся",
+      Boolean(order?.hint));
+  } else {
+    report.skip("С-08", "решение по идее на виду", "в очереди нет ни одной идеи");
+  }
+
   // ——— subscribers and the CSV ————————————————————————————————
   report.group("Подписчики и выгрузка");
   await go(page, base, "subscribers");

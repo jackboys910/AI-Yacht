@@ -27,6 +27,49 @@ service firebase.storage {
            );
     }
 
+    /**
+     * The organizer of one particular trip, asked of Firestore.
+     *
+     * The same test as `isOrganizerOf` in firestore.rules, and for the same
+     * reason: a confirmed address, compared exactly, because anyone can
+     * register any address with the public API key but only the person
+     * reading that inbox can confirm it.
+     *
+     * Two Firestore documents may be read per evaluation of these rules and
+     * this reads one of them, so it is written to ask for a single document
+     * and no more. `exists` before `get` costs nothing — repeated reads of
+     * the same document are cached.
+     */
+    function isOrganizerOf(tripId) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && firestore.exists(/databases/(default)/documents/trips/$(tripId))
+        && firestore.get(/databases/(default)/documents/trips/$(tripId))
+             .data.get('organizerEmail', '') == request.auth.token.email;
+    }
+
+    /**
+     * A trip's own photographs.
+     *
+     * They live in a folder named after the trip rather than in the shared
+     * `images/` because of who uploads them. Since ТЗ v4 §2.3 the organizer
+     * of a trip fills it in, and a rule can only tell that this person may
+     * upload here by asking Firestore whose trip it is — which needs the
+     * trip's id, so the id has to be in the path.
+     *
+     * Create and nothing else. Nothing in the panel deletes a stored file,
+     * and an organizer who could overwrite one could put anything behind an
+     * address the owner has already looked at and approved. Reading, listing
+     * and the owner's own rights come from the rule below: rules are ORed,
+     * so this one only has to add what that one does not give.
+     */
+    match /trips/{tripId}/{file} {
+      allow create: if isOrganizerOf(tripId)
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
     // Reference photographs attached to an idea from the public form.
     //
     // ТЗ v4 §3.2 said links, never uploads; the client changed that on
