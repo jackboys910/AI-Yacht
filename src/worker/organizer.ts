@@ -105,6 +105,9 @@ export async function organizerInvite(request: Request, env: Env): Promise<Respo
     startDate: text(trip.startDate, 40),
     endDate: text(trip.endDate, 40),
     ownerEmail: config.owner,
+    // Only `published` is on the site. Approving an idea makes a draft, so
+    // most of the time this is false and the letter says "approved".
+    published: trip.status === "published",
     locale,
   });
 

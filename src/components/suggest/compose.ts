@@ -61,10 +61,21 @@ export function composeBudget(amount: string, currency: string): string {
  * is after the spring says so in the description; the form asks for dates it
  * can be sure of rather than for a sentence it would have to guess at.
  */
-export function composeWhen(from: string, to: string, locale: Locale): string {
+export function composeWhen(
+  from: string,
+  to: string,
+  locale: Locale,
+  fromTime = "",
+  toTime = "",
+): string {
   const ru = locale === "ru";
-  if (from && to) return `${writeDay(from, locale)} — ${writeDay(to, locale)}`;
-  if (from) return ru ? `с ${writeDay(from, locale)}` : `from ${writeDay(from, locale)}`;
-  if (to) return ru ? `до ${writeDay(to, locale)}` : `until ${writeDay(to, locale)}`;
+  // An hour with no day behind it says nothing a reader can use, so it is
+  // only ever written next to the date it belongs to.
+  const day = (date: string, time: string) =>
+    time ? `${writeDay(date, locale)}, ${time}` : writeDay(date, locale);
+
+  if (from && to) return `${day(from, fromTime)} — ${day(to, toTime)}`;
+  if (from) return ru ? `с ${day(from, fromTime)}` : `from ${day(from, fromTime)}`;
+  if (to) return ru ? `до ${day(to, toTime)}` : `until ${day(to, toTime)}`;
   return "";
 }

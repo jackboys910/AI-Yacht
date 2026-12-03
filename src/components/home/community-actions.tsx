@@ -12,15 +12,15 @@ const COPY = {
   suggest: {
     title: { en: "Suggest an Adventure", ru: "Предложить приключение" },
     text: {
-      en: "Propose a trip, an event or a project — and gather people around it.",
-      ru: "Предложить поездку, событие или проект — и собрать вокруг людей.",
+      en: "Propose an adventure, an event or a project — and gather people around it.",
+      ru: "Предложить приключение, событие или проект — и собрать вокруг людей.",
     },
   },
   joinTrip: {
-    title: { en: "Join a trip", ru: "Поехать" },
+    title: { en: "Join an adventure", ru: "Поехать" },
     text: {
       en: "Find an upcoming adventure and take part in it.",
-      ru: "Найти ближайшую поездку и поехать в неё.",
+      ru: "Найти ближайшее приключение и поехать в него.",
     },
   },
   build: {

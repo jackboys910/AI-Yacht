@@ -39,6 +39,9 @@ interface Found {
 /** The same point, to within a metre or so. */
 const near = (one: number, two: number) => Math.abs(one - two) < 1e-5;
 
+/** Where the map opens when nothing has been chosen yet. */
+const NORTHAMPTON = { lat: 42.3251, lng: -72.6412 };
+
 async function ask(path: string): Promise<unknown> {
   const response = await fetch(`${NOMINATIM}${path}`, {
     headers: { accept: "application/json" },
@@ -82,8 +85,12 @@ export default function MapPanel({
       if (!live || !box.current || map.current) return;
 
       created = L.map(box.current, {
-        center: start ? [start.lat, start.lng] : [30, 10],
-        zoom: start ? 12 : 2,
+        // Northampton, Massachusetts when nothing has been picked yet.
+        // A map that opens on the whole globe asks the person to find their
+        // own town before they can say anything, and most of what is
+        // suggested here starts within a few hours' drive of this one.
+        center: start ? [start.lat, start.lng] : [NORTHAMPTON.lat, NORTHAMPTON.lng],
+        zoom: start ? 12 : 5,
         // The page scrolls past this panel on a phone, and a map that eats
         // the wheel would trap the scroll inside it. Two fingers, or the
         // buttons, still zoom.

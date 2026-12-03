@@ -101,11 +101,11 @@ export async function deletePerson(personId: string): Promise<void> {
   if (trips.length > 0) {
     throw new PersonInUseError({
       en:
-        `This person is listed on ${trips.length} ${trips.length === 1 ? "trip" : "trips"}. Take them ` +
+        `This person is listed on ${trips.length} ${trips.length === 1 ? "adventure" : "adventures"}. Take them ` +
         "off those first — otherwise their crew card would quietly disappear " +
         "from the pages.",
       ru:
-        `Этот человек указан в поездках (${trips.length}). Сначала уберите его из них — ` +
+        `Этот человек указан в приключениях (${trips.length}). Сначала уберите его из них — ` +
         "иначе на их страницах пропадёт карточка команды.",
     });
   }

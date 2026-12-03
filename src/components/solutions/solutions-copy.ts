@@ -76,8 +76,8 @@ export const solutionsCopy = {
     {
       title: { en: "nazarov.net", ru: "nazarov.net" } satisfies Text,
       description: {
-        en: "This community site: trips, subscriptions and an admin panel of its own.",
-        ru: "Этот сайт сообщества: поездки, подписки и своя админка.",
+        en: "This community site: adventures, subscriptions and an admin panel of its own.",
+        ru: "Этот сайт сообщества: приключения, подписки и своя админка.",
       } satisfies Text,
       url: "https://nazarov.net",
     },

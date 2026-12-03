@@ -245,7 +245,7 @@ export async function run({ browser, base, run: report, site }) {
   report.check(
     "П-04",
     "на главной нет прошедших поездок",
-    !/Completed|Поездка прошла/.test(await pageText(page, "body")),
+    !/Completed|Приключение прошло/.test(await pageText(page, "body")),
   );
   report.check("С-17", "внизу главной — видео канала", (await page.locator("iframe, a[href*='youtube.com']").count()) > 0);
 
@@ -293,7 +293,7 @@ export async function run({ browser, base, run: report, site }) {
     report.check(
       "П-10",
       "прошедшая поездка помечена как завершённая",
-      past.cards.every((card) => /Completed|Поездка прошла/.test(card.text)),
+      past.cards.every((card) => /Completed|Приключение прошло/.test(card.text)),
     );
   } else {
     report.skip("П-05", "блок прошедших поездок", "в этих данных нет архивной поездки с галочкой «показывать в прошедших»");

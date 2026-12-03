@@ -585,7 +585,7 @@ export function PrimaryButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex items-center whitespace-nowrap rounded-full bg-[color:var(--gold)] px-5 py-2.5 text-sm font-semibold text-[color:var(--gold-foreground)] transition hover:brightness-95 disabled:opacity-60"
+      className="inline-flex max-w-full items-center justify-center text-center rounded-full bg-[color:var(--gold)] px-5 py-2.5 text-sm font-semibold text-[color:var(--gold-foreground)] transition hover:brightness-95 disabled:opacity-60"
     >
       {children}
     </button>
@@ -608,7 +608,7 @@ export function SecondaryButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-medium transition disabled:opacity-60 ${
+      className={`inline-flex max-w-full items-center justify-center text-center rounded-full border px-5 py-2.5 text-sm font-medium transition disabled:opacity-60 ${
         tone === "danger"
           ? "border-red-300 text-red-700 hover:border-red-500"
           : "border-border text-foreground hover:border-foreground"

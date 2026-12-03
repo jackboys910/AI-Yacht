@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { siteConfig } from "@/lib/site";
 
 const COPY = {
-  label: { en: "Share this trip", ru: "Поделиться поездкой" },
+  label: { en: "Share this adventure", ru: "Поделиться приключением" },
   copy: { en: "Copy link", ru: "Скопировать ссылку" },
   copied: { en: "Link copied", ru: "Ссылка скопирована" },
   more: { en: "Share…", ru: "Поделиться…" },

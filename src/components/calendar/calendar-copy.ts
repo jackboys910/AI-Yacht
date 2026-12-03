@@ -14,25 +14,25 @@ const t = (en: string, ru: string): Text => ({ en, ru });
 
 export const calendarCopy = {
   meta: {
-    title: t("Calendar — every trip, month by month", "Календарь — все поездки по месяцам"),
+    title: t("Calendar — every adventure, month by month", "Календарь — все приключения по месяцам"),
     description: t(
-      "Every trip on the site on one calendar: what is coming up, what has already happened, and when each one is.",
-      "Все поездки сайта в одном календаре: что впереди, что уже прошло и когда именно.",
+      "Every adventure on the site on one calendar: what is coming up, what has already happened, and when each one is.",
+      "Все приключения сайта в одном календаре: что впереди, что уже прошло и когда именно.",
     ),
   },
 
   eyebrow: t("Calendar", "Календарь"),
   title: t("Everything, by date", "Всё по датам"),
   text: t(
-    "Every trip on the site in one place — the directions together, the way a " +
+    "Every adventure on the site in one place — the directions together, the way a " +
       "month actually looks. The home page shows what is next; this shows when.",
-    "Все поездки сайта в одном месте — направления вместе, так, как месяц выглядит " +
+    "Все приключения сайта в одном месте — направления вместе, так, как месяц выглядит " +
       "на самом деле. Главная показывает, что ближайшее; здесь видно, когда.",
   ),
 
   previous: t("Previous month", "Предыдущий месяц"),
   next: t("Next month", "Следующий месяц"),
-  inThisMonth: t("Trips this month", "Поездки этого месяца"),
+  inThisMonth: t("Adventures this month", "Приключения этого месяца"),
   nothing: t(
     "Nothing in this month yet. Look at the months on either side, or subscribe and hear when something appears.",
     "В этом месяце пока ничего. Посмотрите соседние месяцы или подпишитесь — напишем, когда что-то появится.",

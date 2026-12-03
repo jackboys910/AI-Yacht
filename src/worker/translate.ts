@@ -41,7 +41,7 @@ const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const FALLBACK = "@cf/meta/m2m100-1.2b";
 
 const SYSTEM = [
-  "You translate the content of a travel and adventure website — sailing and yachting trips, snowboarding, skydiving, mountaineering — from English into Russian.",
+  "You translate the content of a travel and adventure website — sailing and yachting adventures, snowboarding, skydiving, mountaineering — from English into Russian.",
   "Write natural, idiomatic Russian that reads as if written by a native speaker for the same audience: friendly and confident, not bureaucratic.",
   "You receive a JSON array of strings and answer with a JSON object {\"translations\": [...]} holding exactly as many strings, in the same order, each the Russian translation of the string at the same position.",
   "Keep line breaks, punctuation style, emoji, numbers, prices, currencies, dates, times, URLs, e-mail addresses and @handles exactly as they are.",

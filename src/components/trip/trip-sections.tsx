@@ -31,7 +31,7 @@ const HEADINGS = {
   included: { en: "What's included", ru: "Что входит" },
   notIncluded: { en: "Not included", ru: "Что не входит" },
   place: { en: "The place", ru: "Место" },
-  audience: { en: "Is this trip for you?", ru: "Кому подходит" },
+  audience: { en: "Is this adventure for you?", ru: "Кому подходит" },
   whatYouGet: { en: "What you get", ru: "Что получишь" },
   prepare: { en: "How to prepare", ru: "Подготовка" },
   program: { en: "Program", ru: "Программа" },

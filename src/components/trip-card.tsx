@@ -20,7 +20,7 @@ import {
 } from "@/lib/content/trip-view";
 
 const COPY = {
-  view: { en: "View trip", ru: "Подробнее" },
+  view: { en: "View adventure", ru: "Подробнее" },
   photos: { en: "See photos", ru: "Посмотреть фото" },
 } as const;
 

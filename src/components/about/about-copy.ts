@@ -69,7 +69,7 @@ export const ABOUT: AboutCopy = {
       ru: [
         "Я всегда считал, что жизнь — это впечатления, открытия, вызовы и люди, с которыми ты всё это проживаешь.",
         "За эти годы я ходил под парусом, катался на сноуборде, прыгал с парашютом, путешествовал, открывал новые места и делал проекты. И заметил одно: самое трудное в интересном деле — найти тех, с кем его делать.",
-        "У вас может быть идея поездки, место, куда всегда хотелось попасть, или проект, который хочется построить. Но где найти людей с тем же интересом, настроем и ценностями?",
+        "У вас может быть идея приключения, место, куда всегда хотелось попасть, или проект, который хочется построить. Но где найти людей с тем же интересом, настроем и ценностями?",
         "Ради этого и появился Nazarov.net — место, где люди приносят свои идеи, находят единомышленников, собираются и превращают планы в настоящие события. Бесплатно, открыто и силами самих людей.",
         "Не нужно быть экспертом или опытным организатором. Нужны любопытство, немного инициативы и желание познакомиться с теми, кто на одной волне.",
       ],
@@ -113,7 +113,7 @@ export const ABOUT: AboutCopy = {
         name: "Son",
         text: {
           en: "Family travel: see the world with your children and keep the memories.",
-          ru: "Поездки с детьми: показать им мир и сохранить эти воспоминания.",
+          ru: "Приключения с детьми: показать им мир и сохранить эти воспоминания.",
         },
       },
       {
@@ -142,7 +142,7 @@ export const ABOUT: AboutCopy = {
         "Nobody should have to wait for someone else to organise the experience they want to have. Sometimes all it takes is one person with an idea.",
       ],
       ru: [
-        "Лучшее в жизни обычно случается, когда в одном месте оказываются люди с общими интересами, любопытством и ценностями. Переход под парусом, горы, прыжки, поездка с семьёй, новый продукт — замысел за всем этим один.",
+        "Лучшее в жизни обычно случается, когда в одном месте оказываются люди с общими интересами, любопытством и ценностями. Переход под парусом, горы, прыжки, приключение с семьёй, новый продукт — замысел за всем этим один.",
         "Никто не должен ждать, пока кто-то другой организует то, чего ему хочется. Иногда достаточно одного человека с идеей.",
       ],
     },
@@ -150,18 +150,18 @@ export const ABOUT: AboutCopy = {
       en: [
         "Discover new adventures and activities.",
         "Meet people with similar interests and values.",
-        "Find companions for trips and the outdoors.",
+        "Find companions for adventures and the outdoors.",
         "Share ideas and turn them into real experiences.",
         "Create your own events and invite others.",
-        "Build friendships that outlast the trip.",
+        "Build friendships that outlast the adventure.",
       ],
       ru: [
-        "Находить новые поездки и занятия.",
+        "Находить новые приключения и занятия.",
         "Знакомиться с людьми схожих интересов и ценностей.",
-        "Искать попутчиков для поездок и вылазок на природу.",
+        "Искать попутчиков для приключений и вылазок на природу.",
         "Делиться идеями и превращать их в настоящие события.",
         "Создавать свои события и звать других.",
-        "Заводить дружбу, которая переживёт саму поездку.",
+        "Заводить дружбу, которая переживёт само приключение.",
       ],
     },
     imageAlt: {
@@ -182,24 +182,24 @@ export const ABOUT: AboutCopy = {
         name: { en: "Visitor", ru: "Visitor — гость" },
         tagline: { en: "Discover and follow", ru: "Смотреть и следить" },
         text: {
-          en: "Browse the directions, read what is coming up, and press + on a direction to get an email when a new trip appears there. No account, no registration, no cost.",
-          ru: "Смотреть направления, читать про ближайшие поездки и нажать «+» у направления, чтобы получить письмо, когда там появится новая поездка. Без аккаунта, без регистрации, бесплатно.",
+          en: "Browse the directions, read what is coming up, and press + on a direction to get an email when a new adventure appears there. No account, no registration, no cost.",
+          ru: "Смотреть направления, читать про ближайшие приключения и нажать «+» у направления, чтобы получить письмо, когда там появится новое приключение. Без аккаунта, без регистрации, бесплатно.",
         },
       },
       {
         name: { en: "Member", ru: "Member — участник" },
         tagline: { en: "Join an adventure", ru: "Поехать" },
         text: {
-          en: "Found a trip you like? Apply for a place. The application asks your name, where you are, a link to your Instagram, Facebook or LinkedIn, why this trip, what you value and what you bring to the group. It is read by a person, and a place in one trip is not a place in every trip.",
-          ru: "Понравилась поездка — подайте заявку на место. В ней спрашиваем имя, город, ссылку на Instagram, Facebook или LinkedIn, почему именно эта поездка, что для вас важно и что вы принесёте группе. Заявку читает человек, и место в одной поездке — не место во всех.",
+          en: "Found an adventure you like? Apply for a place. The application asks your name, where you are, a link to your Instagram, Facebook or LinkedIn, why this adventure, what you value and what you bring to the group. It is read by a person, and a place in one adventure is not a place in every adventure.",
+          ru: "Понравилось приключение — подайте заявку на место. В ней спрашиваем имя, город, ссылку на Instagram, Facebook или LinkedIn, почему именно это приключение, что для вас важно и что вы принесёте группе. Заявку читает человек, и место в одном приключении — не место во всех.",
         },
       },
       {
         name: { en: "Organizer", ru: "Organizer — организатор" },
         tagline: { en: "Bring people together", ru: "Собрать своих" },
         text: {
-          en: "Have an idea of your own? Suggest an adventure: what, where, roughly when, and what experience you have. If it is approved and published, you get access to your own trip here — its description, photos, programme and the applications to join it. Yours only.",
-          ru: "Есть своя идея — предложите поездку: что, где, примерно когда и какой у вас опыт. Если её одобрят и опубликуют, вы получите доступ к своей поездке здесь: описание, фотографии, программа и заявки на участие. Только к своей.",
+          en: "Have an idea of your own? Suggest an adventure: what, where, roughly when, and what experience you have. If it is approved and published, you get access to your own adventure here — its description, photos, programme and the applications to join it. Yours only.",
+          ru: "Есть своя идея — предложите приключение: что, где, примерно когда и какой у вас опыт. Если её одобрят и опубликуют, вы получите доступ к своему приключению здесь: описание, фотографии, программа и заявки на участие. Только к своему.",
         },
       },
       {
@@ -215,7 +215,7 @@ export const ABOUT: AboutCopy = {
 
   steps: {
     eyebrow: { en: "The path", ru: "Путь" },
-    title: { en: "From an idea to an adventure", ru: "От идеи до поездки" },
+    title: { en: "From an idea to an adventure", ru: "От идеи до приключения" },
     items: [
       {
         name: { en: "Discover", ru: "Посмотреть" },
@@ -227,15 +227,15 @@ export const ABOUT: AboutCopy = {
       {
         name: { en: "Subscribe", ru: "Подписаться" },
         text: {
-          en: "Press + on a direction and hear about new trips there first.",
-          ru: "Нажать «+» у направления и узнавать о новых поездках первым.",
+          en: "Press + on a direction and hear about new adventures there first.",
+          ru: "Нажать «+» у направления и узнавать о новых приключениях первым.",
         },
       },
       {
         name: { en: "Find your people", ru: "Найти своих" },
         text: {
-          en: "Open a trip, read who is organising it and who is going.",
-          ru: "Открыть поездку, прочитать, кто её ведёт и кто едет.",
+          en: "Open an adventure, read who is organising it and who is going.",
+          ru: "Открыть приключение, прочитать, кто его ведёт и кто едет.",
         },
       },
       {
@@ -294,8 +294,8 @@ export const ABOUT: AboutCopy = {
       ],
     },
     note: {
-      en: "A trip itself may of course cost money — transport, accommodation, equipment, tickets. Those costs belong to the trip and the organiser states them plainly.",
-      ru: "Сама поездка, конечно, может стоить денег — дорога, жильё, снаряжение, билеты. Эти расходы относятся к поездке, и организатор называет их прямо.",
+      en: "An adventure itself may of course cost money — transport, accommodation, equipment, tickets. Those costs belong to the adventure and the organiser states them plainly.",
+      ru: "Само приключение, конечно, может стоить денег — дорога, жильё, снаряжение, билеты. Эти расходы относятся к приключению, и организатор называет их прямо.",
     },
     imageAlt: {
       en: "Yachts moored in a quiet bay at dusk",
@@ -346,7 +346,7 @@ export const ABOUT: AboutCopy = {
         name: { en: "Collaboration", ru: "Совместность" },
         text: {
           en: "The good experiences are the ones everybody contributed to.",
-          ru: "Удачными выходят те поездки, в которые вложился каждый.",
+          ru: "Удачными выходят те приключения, в которые вложился каждый.",
         },
       },
       {

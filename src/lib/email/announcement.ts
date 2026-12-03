@@ -50,10 +50,10 @@ export function buildAnnouncementEmail(data: AnnouncementEmailData): OutgoingEma
 
   const content: EmailContent = {
     preheader: ru
-      ? `Новая поездка: ${data.tripTitle}, ${data.dates}`
-      : `New trip: ${data.tripTitle}, ${data.dates}`,
+      ? `Новое приключение: ${data.tripTitle}, ${data.dates}`
+      : `New adventure: ${data.tripTitle}, ${data.dates}`,
     brand: "NAZAROV.NET",
-    kicker: ru ? "Новая поездка" : "New trip",
+    kicker: ru ? "Новое приключение" : "New adventure",
     title: data.tripTitle,
     subtitle: data.subtitle || (ru ? `${data.dates} · ${data.place}` : `${data.dates} · ${data.place}`),
     rowsLabel: ru ? "Коротко" : "In short",
@@ -64,7 +64,7 @@ export function buildAnnouncementEmail(data: AnnouncementEmailData): OutgoingEma
     ].filter((row) => row.value.trim().length > 0),
     hero: data.coverUrl ? { url: data.coverUrl, alt: data.tripTitle } : undefined,
     button: {
-      label: ru ? "Смотреть поездку" : "View trip",
+      label: ru ? "Смотреть приключение" : "View adventure",
       href: data.tripUrl,
     },
     footer: {
@@ -80,8 +80,8 @@ export function buildAnnouncementEmail(data: AnnouncementEmailData): OutgoingEma
 
   return {
     subject: ru
-      ? `Новая поездка: ${data.tripTitle}, ${data.dates}`
-      : `New trip: ${data.tripTitle}, ${data.dates}`,
+      ? `Новое приключение: ${data.tripTitle}, ${data.dates}`
+      : `New adventure: ${data.tripTitle}, ${data.dates}`,
     html: renderEmailHtml(content),
     text: renderEmailText(content),
     fromName: "Nazarov",

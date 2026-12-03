@@ -226,7 +226,6 @@ export interface Trip {
 
   // First screen — mandatory block.
   title: Localized<string>;
-  subtitle: Localized<string>;
   startDate: IsoDate;
   endDate: IsoDate;
   place: Localized<string>;
@@ -382,6 +381,9 @@ export interface AdventureSuggestion {
   /** Written as well as `when`, so the dates can be sorted and compared. */
   whenFrom?: IsoDate;
   whenTo?: IsoDate;
+  /** "18:00", where an hour was given. Never without the date beside it. */
+  whenFromTime?: string;
+  whenToTime?: string;
   /** Amount and currency as one line, e.g. "€1,500" — the form composes it. */
   budget?: string;
   groupSize?: string;

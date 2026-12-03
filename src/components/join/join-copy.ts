@@ -11,7 +11,7 @@ type Text = Record<Locale, string>;
  * why it is being asked rather than leaving three large boxes unexplained.
  */
 export const joinCopy = {
-  heading: { en: "Join this trip", ru: "Поехать в эту поездку" } satisfies Text,
+  heading: { en: "Join this adventure", ru: "Поехать в это приключение" } satisfies Text,
   lead: {
     en: "No account, no password. Tell me who you are and I will write back — I pick the group myself, which is why these questions are here.",
     ru: "Ни аккаунта, ни пароля. Расскажите о себе, и я отвечу — группу я собираю сам, поэтому и спрашиваю.",
@@ -34,12 +34,12 @@ export const joinCopy = {
 
   socialHeading: { en: "Where to see you", ru: "Где на вас посмотреть" } satisfies Text,
   socialHint: {
-    en: "One link is enough. This is the part everybody on the trip would want to see about the others.",
+    en: "One link is enough. This is the part everybody on the adventure would want to see about the others.",
     ru: "Хватит одной ссылки. Это ровно то, что о попутчиках хочет знать каждый.",
   } satisfies Text,
 
   aboutHeading: { en: "About you", ru: "О вас" } satisfies Text,
-  why: { en: "Why this trip", ru: "Почему именно эта поездка" } satisfies Text,
+  why: { en: "Why this adventure", ru: "Почему именно это приключение" } satisfies Text,
   whyPlaceholder: {
     en: "What made you stop on this one.",
     ru: "Что вас в ней зацепило.",
@@ -57,15 +57,15 @@ export const joinCopy = {
 
   kids: { en: "Children and their age", ru: "Дети и их возраст" } satisfies Text,
   kidsHint: {
-    en: "This trip is kid-friendly — say who is coming with you.",
-    ru: "Эта поездка с детьми — напишите, кто едет с вами.",
+    en: "This adventure is kid-friendly — say who is coming with you.",
+    ru: "Это приключение с детьми — напишите, кто едет с вами.",
   } satisfies Text,
 
   submit: { en: "Send the application", ru: "Отправить заявку" } satisfies Text,
   sending: { en: "Sending…", ru: "Отправляем…" } satisfies Text,
   consent: {
-    en: "What you write here goes to the owner of the site and to the trip's organizer, and nowhere else.",
-    ru: "Написанное уходит владельцу сайта и организатору поездки — и больше никуда.",
+    en: "What you write here goes to the owner of the site and to the adventure's organizer, and nowhere else.",
+    ru: "Написанное уходит владельцу сайта и организатору приключения — и больше никуда.",
   } satisfies Text,
   required: { en: "Required", ru: "Обязательно" } satisfies Text,
 
@@ -84,12 +84,12 @@ export const joinCopy = {
   },
 
   closed: {
-    en: "This trip is not taking applications: the seats are gone. Subscribe and you will hear about the next one first.",
-    ru: "Заявки на эту поездку закрыты — мест нет. Подпишитесь, и о следующей узнаете первым.",
+    en: "This adventure is not taking applications: the seats are gone. Subscribe and you will hear about the next one first.",
+    ru: "Заявки на это приключение закрыты — мест нет. Подпишитесь, и о следующем узнаете первым.",
   } satisfies Text,
   over: {
-    en: "This trip is over. Subscribe and you will hear about the next one first.",
-    ru: "Эта поездка уже прошла. Подпишитесь, и о следующей узнаете первым.",
+    en: "This adventure is over. Subscribe and you will hear about the next one first.",
+    ru: "Это приключение уже прошло. Подпишитесь, и о следующем узнаете первым.",
   } satisfies Text,
 
   check: {

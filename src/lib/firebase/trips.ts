@@ -34,7 +34,6 @@ export function blankTrip(interestId: string): TripDraft {
     status: "draft",
 
     title: { en: "", ru: "" },
-    subtitle: { en: "", ru: "" },
     startDate: today,
     endDate: today,
     place: { en: "", ru: "" },
@@ -88,15 +87,15 @@ export async function saveTrip(
   );
   if (clash) {
     throw new TripValidationError({
-      en: `This direction already has a trip at the address “${draft.slug}”.`,
-      ru: `В этом направлении уже есть поездка с адресом «${draft.slug}».`,
+      en: `This direction already has an adventure at the address “${draft.slug}”.`,
+      ru: `В этом направлении уже есть приключение с адресом «${draft.slug}».`,
     });
   }
 
   if (draft.status === "published" && !canPublish({ ...draft, id: id ?? "new", createdAt: "", updatedAt: "" })) {
     throw new TripValidationError({
-      en: "The trip cannot be published: some mandatory blocks are empty.",
-      ru: "Поездку нельзя опубликовать: не заполнены обязательные блоки.",
+      en: "The adventure cannot be published: some mandatory blocks are empty.",
+      ru: "Приключение нельзя опубликовать: не заполнены обязательные блоки.",
     });
   }
 
@@ -148,8 +147,8 @@ export async function setTripStatus(
   } else {
     if (next === "published" && !canPublish(trip)) {
       throw new TripValidationError({
-        en: "The trip cannot be published: some mandatory blocks are empty.",
-        ru: "Поездку нельзя опубликовать: не заполнены обязательные блоки.",
+        en: "The adventure cannot be published: some mandatory blocks are empty.",
+        ru: "Приключение нельзя опубликовать: не заполнены обязательные блоки.",
       });
     }
     patch.status = next;
@@ -210,7 +209,6 @@ export function stripTripIds(trip: Trip): TripDraft {
     slug: trip.slug,
     status: trip.status,
     title: trip.title,
-    subtitle: trip.subtitle,
     startDate: trip.startDate,
     endDate: trip.endDate,
     place: trip.place,

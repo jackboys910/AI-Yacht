@@ -40,8 +40,19 @@ export interface ValidationIssue {
   severity: "error" | "warning" | "info";
 }
 
-/** Photos the first screen needs before it looks like anything (§6.3). */
-const MIN_GALLERY = 3;
+/**
+ * Photos the first screen needs before it looks like anything (§6.3).
+ *
+ * One, because a trip page without a photograph has an empty first screen
+ * and no cover for its card.
+ *
+ * It was three until 03.12.2026, and three is still the right number for a
+ * page that sells a journey — but it was a wall rather than advice: a trip
+ * nobody could publish because the organizer had sent two photographs is
+ * worse than a thinner first screen. The form says what makes a good page;
+ * the rule now only stops what cannot be shown at all.
+ */
+const MIN_GALLERY = 1;
 const MAX_GALLERY = 10;
 
 /** A field's name, as the panel labels it. */
@@ -156,8 +167,7 @@ function requireListBothOrNeither(
 }
 
 function checkMandatory(issues: ValidationIssue[], trip: Trip): void {
-  requireText(issues, "title", label("Trip title", "Название поездки"), trip.title);
-  requireText(issues, "subtitle", label("Subtitle", "Подзаголовок"), trip.subtitle);
+  requireText(issues, "title", label("Adventure title", "Название приключения"), trip.title);
   requireText(issues, "place", label("Place", "Место"), trip.place);
 
   if (isBlank(trip.startDate) || isBlank(trip.endDate)) {
@@ -196,7 +206,7 @@ function checkMandatory(issues: ValidationIssue[], trip: Trip): void {
       field: "gallery",
       severity: "error",
       message: {
-        en: `The first screen needs at least ${MIN_GALLERY} photos; there are ${trip.gallery.length}`,
+        en: `The first screen needs at least ${MIN_GALLERY} photograph${MIN_GALLERY === 1 ? "" : "s"}; there are ${trip.gallery.length}`,
         ru: `В слайдере первого экрана нужно не меньше ${MIN_GALLERY} фото, сейчас ${trip.gallery.length}`,
       },
     });

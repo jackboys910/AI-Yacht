@@ -78,12 +78,6 @@ export function TripHero({
             {pickOrOther(trip.title, locale)}
           </h1>
 
-          {pick(trip.subtitle, locale) && (
-            <p className="mt-6 max-w-2xl text-base text-white/80 sm:text-lg">
-              {pick(trip.subtitle, locale)}
-            </p>
-          )}
-
           {(dates || place) && (
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm uppercase tracking-[0.14em] text-white/70 sm:text-base">
               {dates && <span className="text-[color:var(--gold)]">{dates}</span>}

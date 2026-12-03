@@ -53,6 +53,7 @@ export function SuggestionDetail({
   const router = useRouter();
 
   const [note, setNote] = useState(suggestion.adminNote ?? "");
+  const [status, setStatus] = useState<SuggestionStatus>(suggestion.status);
   const [busy, setBusy] = useState(false);
   const [creating, setCreating] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -182,6 +183,55 @@ export function SuggestionDetail({
     }
   }
 
+  /**
+   * The decision, drawn twice — at the top and at the foot of the page.
+   *
+   * Once was not enough. At the foot it was never found; at the top alone it
+   * is off the screen by the time the owner has read what he is deciding
+   * about, and scrolling back up to a button is the sort of thing people do
+   * not do. Both copies are this same element, so they cannot drift apart.
+   */
+  const decision = (
+    <div className="mt-4 rounded-xl border border-border bg-card p-4">
+      {madeTrip ? (
+        <>
+          <p className="text-sm text-muted-foreground">{t.suggestions.alreadyCreated}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <PrimaryButton
+              onClick={() => router.push(`/admin/?view=trips&edit=${madeTrip.id}`)}
+            >
+              {madeTrip.title.en.trim()
+                ? `${t.suggestions.openTrip}: ${madeTrip.title.en}`
+                : t.suggestions.openTrip}
+            </PrimaryButton>
+            {missingPhotos && (
+              <SecondaryButton disabled={creating || busy} onClick={() => void carryPhotos()}>
+                {creating ? t.suggestions.creating : t.suggestions.carryPhotos}
+              </SecondaryButton>
+            )}
+          </div>
+          {missingPhotos && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {t.suggestions.carryPhotosHint}
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          {tripGone && (
+            <p className="mb-3 text-sm text-muted-foreground">{t.suggestions.tripGone}</p>
+          )}
+          <PrimaryButton onClick={() => void createTrip()} disabled={creating || busy}>
+            {creating ? t.suggestions.creating : t.suggestions.approve}
+          </PrimaryButton>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t.suggestions.createTripHint}
+          </p>
+        </>
+      )}
+    </div>
+  );
+
   return (
     <div className="max-w-3xl">
       {error && <Banner tone="warn">{error}</Banner>}
@@ -206,52 +256,10 @@ export function SuggestionDetail({
         <SecondaryButton onClick={onBack}>{t.suggestions.back}</SecondaryButton>
       </div>
 
-      {/* The decision, at the top where it is found.
-
-          It used to live at the foot of the page, under the note to oneself,
-          labelled "Create a trip from this idea" — and the manager it was
-          written for could not tell how to approve anything: the word was
-          not on the screen and the button was two screens down on a
-          telephone. The reading matter is below it; what the owner came to
-          do is here. */}
-      <div className="mt-4 rounded-xl border border-border bg-card p-4">
-        {madeTrip ? (
-          <>
-            <p className="text-sm text-muted-foreground">{t.suggestions.alreadyCreated}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <PrimaryButton
-                onClick={() => router.push(`/admin/?view=trips&edit=${madeTrip.id}`)}
-              >
-                {madeTrip.title.en.trim()
-                  ? `${t.suggestions.openTrip}: ${madeTrip.title.en}`
-                  : t.suggestions.openTrip}
-              </PrimaryButton>
-              {missingPhotos && (
-                <SecondaryButton disabled={creating || busy} onClick={() => void carryPhotos()}>
-                  {creating ? t.suggestions.creating : t.suggestions.carryPhotos}
-                </SecondaryButton>
-              )}
-            </div>
-            {missingPhotos && (
-              <p className="mt-2 text-xs text-muted-foreground">
-                {t.suggestions.carryPhotosHint}
-              </p>
-            )}
-          </>
-        ) : (
-          <>
-            {tripGone && (
-              <p className="mb-3 text-sm text-muted-foreground">{t.suggestions.tripGone}</p>
-            )}
-            <PrimaryButton onClick={() => void createTrip()} disabled={creating || busy}>
-              {creating ? t.suggestions.creating : t.suggestions.approve}
-            </PrimaryButton>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {t.suggestions.createTripHint}
-            </p>
-          </>
-        )}
-      </div>
+      {/* At the top, where it is found: this used to be the only copy, and it
+          used to live at the foot of the page under the note to oneself —
+          where the manager it was written for could not find it at all. */}
+      {decision}
 
       <Card title={t.suggestions.idea}>
         <Row label={t.suggestions.category}>
@@ -318,18 +326,17 @@ export function SuggestionDetail({
           >
             {t.suggestions.status}
           </label>
+          {/* Choosing is not doing. The list used to write to the database
+              the moment it changed, and a telephone's picker changes as it
+              is scrolled — so a status could be set by a thumb on its way
+              past, with nothing on the screen to say it had happened. Now
+              the list holds the choice and a verb commits it, exactly as the
+              note below does. */}
           <select
             id="suggestion-status"
-            value={suggestion.status}
+            value={status}
             disabled={busy}
-            onChange={(event) =>
-              void run(async () => {
-                await patchSuggestion(suggestion.id, {
-                  status: event.target.value as SuggestionStatus,
-                });
-                return t.suggestions.statusChanged;
-              }, t.suggestions.saveFailed)
-            }
+            onChange={(event) => setStatus(event.target.value as SuggestionStatus)}
             className="mt-1.5 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base outline-none transition focus:border-[color:var(--ring)] disabled:opacity-60 sm:w-auto"
           >
             {STATUSES.map((value) => (
@@ -338,6 +345,19 @@ export function SuggestionDetail({
               </option>
             ))}
           </select>
+          <div className="mt-3">
+            <SecondaryButton
+              disabled={busy || status === suggestion.status}
+              onClick={() =>
+                void run(async () => {
+                  await patchSuggestion(suggestion.id, { status });
+                  return t.suggestions.statusChanged;
+                }, t.suggestions.saveFailed)
+              }
+            >
+              {t.suggestions.saveStatus}
+            </SecondaryButton>
+          </div>
         </div>
 
         <div>
@@ -368,6 +388,9 @@ export function SuggestionDetail({
         </div>
 
       </Card>
+
+      {/* And again at the foot, for the owner who has just finished reading. */}
+      {decision}
 
       <div className="mt-6 flex flex-wrap items-center gap-3 pb-10">
         {confirmDelete ? (

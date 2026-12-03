@@ -150,26 +150,26 @@ export async function deleteInterest(interestId: string): Promise<void> {
   if (trips > 0) {
     throw new InterestInUseError({
       en:
-        `This direction has ${trips} ${trips === 1 ? "trip" : "trips"} in it. Delete them or ` +
+        `This direction has ${trips} ${trips === 1 ? "adventure" : "adventures"} in it. Delete them or ` +
         "move them elsewhere, or hide the direction instead — then the tab " +
-        "disappears from the site and the trips survive.",
+        "disappears from the site and the adventures survive.",
       ru:
         `В этом направлении ${trips} ${plural(trips)}. Удалите или перенесите их, ` +
-        "либо скройте направление — тогда вкладка исчезнет с сайта, а поездки останутся.",
+        "либо скройте направление — тогда вкладка исчезнет с сайта, а приключения останутся.",
     });
   }
 
   await deleteDoc(doc(firestore(), collections.interests, interestId));
 }
 
-/** "1 поездка", "2 поездки", "5 поездок" — the three forms Russian needs. */
+/** "1 приключение", "2 приключения", "5 приключений" — the three forms Russian needs. */
 function plural(count: number): string {
   const tens = count % 100;
   const ones = count % 10;
-  if (tens >= 11 && tens <= 14) return "поездок";
-  if (ones === 1) return "поездка";
-  if (ones >= 2 && ones <= 4) return "поездки";
-  return "поездок";
+  if (tens >= 11 && tens <= 14) return "приключений";
+  if (ones === 1) return "приключение";
+  if (ones >= 2 && ones <= 4) return "приключения";
+  return "приключений";
 }
 
 /** Whether any interest already gathers kid-friendly trips (§6.4 — that is Son). */

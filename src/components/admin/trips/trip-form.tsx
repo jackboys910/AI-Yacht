@@ -313,14 +313,6 @@ export function TripForm({
                 placeholder="Grenadines, Nov 12–22 2026"
               />
 
-              <LocalizedInput
-                id="trip-subtitle"
-                label={t.tripForm.subtitle}
-                required
-                value={draft.subtitle}
-                onChange={(subtitle) => set("subtitle", subtitle)}
-              />
-
               <div className="grid gap-4 sm:grid-cols-2">
                 {/* Moving a trip is the owner's call (С-11): people book
                     flights around these two dates. */}

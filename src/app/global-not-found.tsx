@@ -71,7 +71,7 @@ export default function GlobalNotFound() {
             </div>
 
             <p className="mt-10 text-xs uppercase tracking-[0.2em] text-white/45">
-              Looking for a trip? · Искали поездку?
+              Looking for an adventure? · Искали приключение?
             </p>
             <nav className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/75">
               {DIRECTIONS.map((direction) => (
