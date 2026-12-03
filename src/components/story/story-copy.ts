@@ -19,7 +19,7 @@ export const storyCopy = {
 
   /** Until the settings hold a headline of his own. */
   title: {
-    en: "Behind the trips",
+    en: "Behind the adventures",
     ru: "Кто всё это затеял",
   } satisfies Text,
   lead: {

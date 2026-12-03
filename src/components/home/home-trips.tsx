@@ -13,12 +13,12 @@ import type { HomeChip, HomeTrip } from "@/lib/content/home";
 const SHOWN_AT_FIRST = 3;
 
 const COPY = {
-  heading: { en: "Upcoming trips", ru: "Ближайшие поездки" },
-  all: { en: "See all trips", ru: "Все поездки" },
+  heading: { en: "Upcoming adventures", ru: "Ближайшие приключения" },
+  all: { en: "See all adventures", ru: "Все приключения" },
   fewer: { en: "Show fewer", ru: "Показать меньше" },
   soon: {
-    en: "New trips coming soon. Subscribe and be the first to know.",
-    ru: "Скоро новые поездки. Подпишитесь, и узнаете первым.",
+    en: "New adventures coming soon. Subscribe and be the first to know.",
+    ru: "Скоро новые приключения. Подпишитесь, и узнаете первым.",
   },
 } as const;
 

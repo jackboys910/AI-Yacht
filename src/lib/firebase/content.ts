@@ -56,7 +56,7 @@ export function getSiteContent(): Promise<SiteContent> {
 async function readSiteContent(): Promise<SiteContent> {
   if (!isFirebaseConfigured) {
     console.warn(
-      "[content] Firebase is not configured — building the site with no trips.",
+      "[content] Firebase is not configured — building the site with no adventures.",
     );
     return emptyContent();
   }

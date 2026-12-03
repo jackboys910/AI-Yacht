@@ -62,8 +62,8 @@ export async function deleteSuggestion(id: string): Promise<void> {
  * — and nobody could fill it, because the only copy of that photograph had
  * been in the author's phone and was now in a folder the trip never looked
  * at. Carrying them across is most of the value of the idea form: a trip
- * cannot be published without three photographs, and these are the ones that
- * made the owner say yes.
+ * cannot be published without a photograph, and these are the ones that made
+ * the owner say yes.
  *
  * The file is not copied in Storage, it is pointed at. Copying would mean
  * reading the bytes back into the browser, and a download URL answers

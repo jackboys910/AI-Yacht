@@ -369,7 +369,7 @@ export function AboutClosing({
           href={tripsHref}
           className="mt-10 inline-flex items-center justify-center rounded-full bg-[color:var(--gold)] px-8 py-4 text-base font-semibold text-[color:var(--gold-foreground)] shadow-elegant transition hover:brightness-110 active:scale-[0.98]"
         >
-          {locale === "en" ? "See upcoming trips" : "Смотреть ближайшие поездки"}
+          {locale === "en" ? "See upcoming adventures" : "Смотреть ближайшие приключения"}
         </a>
 
         <p className="mt-10 font-display text-lg text-[color:var(--gold)] sm:text-xl">

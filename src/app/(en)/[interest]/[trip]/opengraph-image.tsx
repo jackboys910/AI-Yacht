@@ -20,7 +20,7 @@ import { OG_CONTENT_TYPE, OG_SIZE, OgCard, ogBackground, ogFonts } from "@/lib/o
  */
 export const dynamic = "force-static";
 
-export const alt = "Trip at nazarov.net";
+export const alt = "Adventure at nazarov.net";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

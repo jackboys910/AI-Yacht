@@ -35,7 +35,7 @@ for (const path of PLACEHOLDERS) {
 
 console.log(
   removed === 0
-    ? "clean-export: поездки есть, убирать нечего."
+    ? "clean-export: приключения есть, убирать нечего."
     : `clean-export: убрано страниц-заглушек: ${removed} (опубликованных поездок пока нет).`,
 );
 

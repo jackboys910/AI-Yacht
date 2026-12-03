@@ -26,9 +26,9 @@ export const interestedCopy = {
      */
     note: {
       en: (direction: string) =>
-        `You will also hear about new ${direction} trips. One letter at a time, and you can stop whenever you like.`,
+        `You will also hear about new ${direction} adventures. One letter at a time, and you can stop whenever you like.`,
       ru: (direction: string) =>
-        `Заодно будете узнавать о новых поездках — ${direction}. По письму за раз, отписаться можно в любой момент.`,
+        `Заодно будете узнавать о новых приключениях — ${direction}. По письму за раз, отписаться можно в любой момент.`,
     },
     email: { en: "Email", ru: "Почта" } satisfies Text,
     emailPlaceholder: { en: "you@example.com", ru: "you@example.com" } satisfies Text,

@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { todayInBrowser, useClientValue } from "@/lib/client-value";
 import { emailConfig } from "@/lib/email/config";
 import { visitSource } from "@/lib/visit-source";
-import { DateField, Field, FormConsent, SelectField } from "../form-fields";
+import { DateField, Field, FormConsent, SelectField, TimeField } from "../form-fields";
 import { CURRENCIES, composeBudget, composeWhen } from "./compose";
 import { PhotoUpload } from "./photo-upload";
 import { PlacePicker } from "./place-picker";
@@ -68,6 +68,12 @@ export function SuggestForm({
   const [point, setPoint] = useState<{ lat: number; lng: number } | null>(null);
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  // The hour, where somebody knows it. Kept apart from the date rather than
+  // folded into it: a date is a date whether or not an hour was given, and a
+  // single string would have to be taken apart again by everything that reads
+  // it.
+  const [fromTime, setFromTime] = useState("");
+  const [toTime, setToTime] = useState("");
   const [currency, setCurrency] = useState<string>(CURRENCIES[0]);
   const [photos, setPhotos] = useState<string[]>([]);
   // The floor under both date fields, and it arrives after the first render
@@ -107,9 +113,13 @@ export function SuggestForm({
           place,
           placeLat: point?.lat,
           placeLng: point?.lng,
-          when: composeWhen(from, to, locale),
+          when: composeWhen(from, to, locale, fromTime, toTime),
           whenFrom: from,
           whenTo: to,
+          // An hour on its own is not an answer to "when", so it travels only
+          // when the day it belongs to does.
+          whenFromTime: from ? fromTime : "",
+          whenToTime: to ? toTime : "",
           budget: composeBudget(read("budgetAmount"), currency),
           groupSize: read("groupSize"),
           experienceLevel: level,
@@ -248,29 +258,50 @@ export function SuggestForm({
             {f.when[locale]}
           </span>
           <div className="grid gap-5 sm:grid-cols-2">
-            <DateField
-              label={f.whenFrom[locale]}
-              name="whenFrom"
-              value={from}
-              onChange={(next) => {
-                setFrom(next);
-                // A trip that ends before it starts is a slip rather than a
-                // plan, and the browser cannot know which of the two dates
-                // was meant — so the end follows the start instead of being
-                // refused.
-                if (to && next && to < next) setTo(next);
-              }}
-              min={today || undefined}
-              disabled={sending}
-            />
-            <DateField
-              label={f.whenTo[locale]}
-              name="whenTo"
-              value={to}
-              onChange={setTo}
-              min={from || today || undefined}
-              disabled={sending}
-            />
+            {/* Each date keeps its hour beside it rather than in a row of
+                its own: "From 8 May, 18:00" is one answer, and two controls
+                that belong together read as one when they share a line. */}
+            <div className="grid grid-cols-[1fr_9.5rem] gap-3">
+              <DateField
+                label={f.whenFrom[locale]}
+                name="whenFrom"
+                value={from}
+                onChange={(next) => {
+                  setFrom(next);
+                  // A trip that ends before it starts is a slip rather than a
+                  // plan, and the browser cannot know which of the two dates
+                  // was meant — so the end follows the start instead of being
+                  // refused.
+                  if (to && next && to < next) setTo(next);
+                }}
+                min={today || undefined}
+                disabled={sending}
+              />
+              <TimeField
+                label={f.whenTime[locale]}
+                name="whenFromTime"
+                value={fromTime}
+                onChange={setFromTime}
+                disabled={sending}
+              />
+            </div>
+            <div className="grid grid-cols-[1fr_9.5rem] gap-3">
+              <DateField
+                label={f.whenTo[locale]}
+                name="whenTo"
+                value={to}
+                onChange={setTo}
+                min={from || today || undefined}
+                disabled={sending}
+              />
+              <TimeField
+                label={f.whenTime[locale]}
+                name="whenToTime"
+                value={toTime}
+                onChange={setToTime}
+                disabled={sending}
+              />
+            </div>
           </div>
         </div>
         {/* Outside the block above rather than inside it. A hint is pulled up

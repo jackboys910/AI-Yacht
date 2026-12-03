@@ -107,7 +107,6 @@ export function toTrip(id: string, data: DocumentData): Trip {
       data.status === "draft" || data.status === "archived" ? data.status : "published",
 
     title: text(data.title),
-    subtitle: text(data.subtitle),
     startDate: str(data.startDate),
     endDate: str(data.endDate),
     place: text(data.place),
@@ -273,6 +272,8 @@ export function toSuggestion(id: string, data: DocumentData): AdventureSuggestio
     when: data.when || undefined,
     whenFrom: data.whenFrom || undefined,
     whenTo: data.whenTo || undefined,
+    whenFromTime: data.whenFromTime || undefined,
+    whenToTime: data.whenToTime || undefined,
     budget: data.budget || undefined,
     groupSize: data.groupSize || undefined,
     experienceLevel: level,

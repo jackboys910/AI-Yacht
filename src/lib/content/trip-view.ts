@@ -112,7 +112,7 @@ const BOOKING_LABELS: Record<BookingStatus, Localized<string>> = {
   open: { en: "Open for booking", ru: "Набор открыт" },
   fewSpots: { en: "Few spots left", ru: "Мест мало" },
   soldOut: { en: "Sold out", ru: "Мест нет" },
-  completed: { en: "Completed", ru: "Поездка прошла" },
+  completed: { en: "Completed", ru: "Приключение прошло" },
 };
 
 export function bookingLabel(status: BookingStatus, locale: Locale): string {

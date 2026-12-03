@@ -67,8 +67,8 @@ export function SiteNav({
   const calendarLabel = locale === "en" ? "Calendar" : "Календарь";
   const panelTitle =
     locale === "en"
-      ? "For the owner and trip organizers"
-      : "Для владельца и организаторов поездок";
+      ? "For the owner and adventure organizers"
+      : "Для владельца и организаторов приключений";
 
   return (
     <header

@@ -27,8 +27,8 @@ const EN = {
     menu: "Menu",
     interface: "Interface",
     interfaceLanguage: "Panel language",
-    organizer: "Your trip",
-    organizerPanel: "Trip panel",
+    organizer: "Your adventure",
+    organizerPanel: "Adventure panel",
     toSite: "Open the site",
     signOut: "Sign out",
     comingSoon: (item: string) => `This section arrives with plan item ${item}.`,
@@ -41,7 +41,7 @@ const EN = {
       `The account ${email} has nothing to manage here yet.`,
     noAccessHow:
       "The panel opens for two kinds of people: the owner of the site, and " +
-      "whoever is running a trip. If a trip was meant to be yours, it is the " +
+      "whoever is running an adventure. If an adventure was meant to be yours, it is the " +
       "address on it that decides — check that you signed in with the same one.",
     ownerHint: (uid: string) =>
       `If this is the owner's account, it has to be added to the owners list in ` +
@@ -51,7 +51,7 @@ const EN = {
     verifySent: (email: string) =>
       `A letter went to ${email}. Open it and follow the link — that is what ` +
       `proves the address is yours, and it is the only thing standing between ` +
-      `you and your trip.`,
+      `you and your adventure.`,
     verifySpam: "No letter after a minute or two? Look in the spam folder.",
     verifyDone: "I have confirmed it",
     verifyChecking: "Checking…",
@@ -75,14 +75,14 @@ const EN = {
     submitting: "Signing in…",
     register: "Create an account",
     registering: "Creating…",
-    toRegister: "Running a trip and have no account yet?",
+    toRegister: "Running an adventure and have no account yet?",
     toRegisterAction: "Create one",
     toSignIn: "Already have an account?",
     toSignInAction: "Sign in",
-    registerSubtitle: "For whoever is running a trip",
+    registerSubtitle: "For whoever is running an adventure",
     registerNote:
-      "Use the address the trip was offered to. Another one will make an " +
-      "account and nothing else — it is the address that the trip is tied to.",
+      "Use the address the adventure was offered to. Another one will make an " +
+      "account and nothing else — it is the address that the adventure is tied to.",
     passwordHint: "Six characters at least.",
     failed: {
       invalidEmail: "That is not a valid email address.",
@@ -101,7 +101,7 @@ const EN = {
 
   views: {
     trips: {
-      label: "Trips",
+      label: "Adventures",
       description: "Creating, publishing, the archive and announcement emails.",
     },
     interests: {
@@ -113,12 +113,12 @@ const EN = {
       description: "The crew directory: photo, role and bio in both languages.",
     },
     suggestions: {
-      label: "Trip ideas",
-      description: "Trips suggested by visitors: review, approve or decline.",
+      label: "Adventure ideas",
+      description: "Adventures suggested by visitors: review, approve or decline.",
     },
     applications: {
       label: "Applications",
-      description: "Applications to join a trip, and Solutions enquiries.",
+      description: "Applications to join an adventure, and Solutions enquiries.",
     },
     subscribers: {
       label: "Subscribers",
@@ -165,7 +165,7 @@ const EN = {
     noMoreThan: (max: number) => `No more than ${max} can be added.`,
     addBlock: "+ Add block",
     removeBlock: "Remove block",
-    blockAbsent: "The block is absent — it will not appear on the trip page.",
+    blockAbsent: "The block is absent — it will not appear on the adventure page.",
     save: "Save",
     saving: "Saving…",
     cancel: "Cancel",
@@ -200,13 +200,13 @@ const EN = {
   },
 
   trips: {
-    loading: "Loading the trips…",
-    notFound: "Trip not found.",
+    loading: "Loading the adventures…",
+    notFound: "Adventure not found.",
     noInterests:
-      "Set up at least one direction first — a trip has to belong somewhere.",
+      "Set up at least one direction first — an adventure has to belong somewhere.",
     toInterests: "Go to directions",
-    create: "New trip",
-    none: "No trips yet.",
+    create: "New adventure",
+    none: "No adventures yet.",
     showing: (shown: number, total: number) => `Showing ${shown} of ${total}.`,
     untitled: "Untitled",
     noInterest: "no direction set",
@@ -240,27 +240,27 @@ const EN = {
     restore: "Restore",
     duplicated:
       "A copy was created as a draft. Its photos are the same files, shared with the original.",
-    restoredLive: "The trip is back on the site.",
-    restoredDraft: "The trip is back in drafts.",
-    archived: "The trip was taken off the site into the archive.",
+    restoredLive: "The adventure is back on the site.",
+    restoredDraft: "The adventure is back in drafts.",
+    archived: "The adventure was taken off the site into the archive.",
     delete: "Delete",
     deleteConfirm: "Delete for good?",
-    deleted: "The trip was deleted. Its photographs stay in storage.",
-    emptyFilter: "No trips match this filter.",
+    deleted: "The adventure was deleted. Its photographs stay in storage.",
+    emptyFilter: "No adventures match this filter.",
     showAll: "Show all",
     mine: {
-      label: "My trip",
-      description: "Everything about the trip you are running.",
+      label: "My adventure",
+      description: "Everything about the adventure you are running.",
       none:
-        "Nothing here yet. A trip appears once the owner writes your address " +
+        "Nothing here yet. An adventure appears once the owner writes your address " +
         "on it.",
-      one: "This is your trip. Change what you need; the owner publishes it.",
-      several: (total: number) => `${total} trips are yours.`,
+      one: "This is your adventure. Change what you need; the owner publishes it.",
+      several: (total: number) => `${total} adventures are yours.`,
       cannotPublish:
-        "Publishing, the archive and moving the trip between directions stay " +
+        "Publishing, the archive and moving the adventure between directions stay " +
         "with the owner — the database refuses them here, not just this screen.",
     },
-    loadFailed: (detail: string) => `Could not load the trips: ${detail}`,
+    loadFailed: (detail: string) => `Could not load the adventures: ${detail}`,
   },
 
   settings: {
@@ -268,7 +268,7 @@ const EN = {
     loadFailed: (detail: string) => `Could not read the settings: ${detail}`,
     saveFailed: (detail: string) => `Could not save: ${detail}`,
     explain:
-      "Everything the site says outside a trip. An empty field keeps what the site says now — it never blanks a page, so there is no harm in saving with most of this untouched.",
+      "Everything the site says outside an adventure. An empty field keeps what the site says now — it never blanks a page, so there is no harm in saving with most of this untouched.",
     save: "Save settings",
     saved: "Saved. The site will show it after the next update.",
     emptyMeansDefault: "Empty = keep the current wording.",
@@ -408,7 +408,7 @@ const EN = {
     yes: "yes",
     no: "no",
     badges: {
-      viaInterested: "from a trip",
+      viaInterested: "from an adventure",
       unsubscribed: "unsubscribed",
     },
     noDirections: "no directions",
@@ -420,15 +420,15 @@ const EN = {
     removeFailed: (detail: string) => `Could not delete it: ${detail}`,
   },
   tripForm: {
-    edit: "Edit trip",
-    create: "New trip",
+    edit: "Edit adventure",
+    create: "New adventure",
     live: "published",
     contents: "Blocks",
-    backup: "Last time, this trip was left unsaved.",
+    backup: "Last time, this adventure was left unsaved.",
     backupRestore: "Restore it",
     backupDiscard: "Not needed",
     missing: "Missing before it can be published",
-    missingNone: "Everything required is filled in — the trip can be published.",
+    missingNone: "Everything required is filled in — the adventure can be published.",
     worthFinishing: "Worth finishing",
     saveChanges: "Save changes",
     saveDraft: "Save draft",
@@ -437,23 +437,22 @@ const EN = {
     preview: "Preview",
     discard: "Discard changes",
     back: "Back",
-    deleteConfirm: "Delete this trip?",
+    deleteConfirm: "Delete this adventure?",
     saveFailed: (detail: string) => `Could not save: ${detail}`,
 
-    basics: { title: "The basics", subtitle: "The first screen of the trip page." },
+    basics: { title: "The basics", subtitle: "The first screen of the adventure page." },
     interest: "Direction",
     interestPlaceholder: "Choose a direction…",
-    name: "Trip title",
-    subtitle: "Subtitle",
+    name: "Adventure title",
     startDate: "Start date",
     startDateHint: "In the form 2026-11-12.",
     endDate: "End date",
-    endDateHint: "After it the trip moves into Past by itself.",
+    endDateHint: "After it the adventure moves into Past by itself.",
     place: "Place",
 
     seats: {
       title: "Status and seats",
-      subtitle: "Shown on the card and on the trip page.",
+      subtitle: "Shown on the card and on the adventure page.",
     },
     bookingStatus: "Booking status",
     bookingStatusHint:
@@ -467,12 +466,12 @@ const EN = {
     gallery: {
       title: "First-screen photos",
       subtitle:
-        "Three to ten photos. The last slide is usually the map. The cover is the one shown on the trip card and in a link preview.",
+        "One photo is enough to publish and ten is the most that fit. The last slide is usually the map. The cover is the one shown on the adventure card and in a link preview.",
     },
     galleryPhoto: (index: number) => `Photo ${index}`,
     galleryCover: (index: number) => `Photo ${index} · cover`,
     galleryAdd: "Add a photo",
-    galleryEmpty: "No photos yet. A trip cannot be published with fewer than three.",
+    galleryEmpty: "No photos yet. One is enough to publish; more make a better first screen.",
     photoAddress: "Photo address",
     photoAlt: "Description for screen readers and for search",
     makeCover: "Make this the cover",
@@ -494,7 +493,7 @@ const EN = {
 
     audience: {
       title: "Who it suits",
-      subtitle: "On the site this block is headed “Is this trip for you?”.",
+      subtitle: "On the site this block is headed “Is this adventure for you?”.",
     },
     audienceItems: "List items",
     note: "Note",
@@ -568,7 +567,7 @@ const EN = {
         "On the site this block is headed “Your crew”. People come from the directory; there is no need to type them in again.",
     },
     crewNoDirectory:
-      "The directory is empty. Add people in the People section — after that they can be put on any trip.",
+      "The directory is empty. Add people in the People section — after that they can be put on any adventure.",
     crewNobody: "Nobody added.",
     crewAdd: "Add from the directory",
     crewChoose: "Choose a person…",
@@ -592,19 +591,19 @@ const EN = {
 
     flags: {
       title: "Flags and address",
-      subtitle: "Housekeeping — this block does not exist on the trip page.",
+      subtitle: "Housekeeping — this block does not exist on the adventure page.",
     },
     slug: "Page address",
     kidFriendly: "Children welcome (kid-friendly)",
     kidFriendlyHint:
-      "The trip gets a “Kids welcome” mark, the application form gains a question about children, and it appears on the Son tab.",
+      "The adventure gets a “Kids welcome” mark, the application form gains a question about children, and it appears on the Son tab.",
     kidAgeFrom: "Children's age, from",
     kidAgeTo: "Children's age, to",
     organizer: "Organizer's email",
     organizerHint:
-      "Who, besides you, this trip is open to. Filled in by itself when the " +
-      "trip was made from an idea. Once the address is confirmed, that person " +
-      "sees this trip in the panel — and nothing else.",
+      "Who, besides you, this adventure is open to. Filled in by itself when the " +
+      "adventure was made from an idea. Once the address is confirmed, that person " +
+      "sees this adventure in the panel — and nothing else.",
     fromIdea: "Made from an idea sent through the site.",
     invite: {
       title: "Letter about the panel",
@@ -620,7 +619,7 @@ const EN = {
       already: (at: string) => `It had already gone out ${at}.`,
       wentAt: (at: string) => `Letter about the panel sent ${at}.`,
       neverSent: "The letter has not gone out yet.",
-      saveFirst: "Save the trip first: the letter is about a trip that exists.",
+      saveFirst: "Save the adventure first: the letter is about an adventure that exists.",
       needsEmail: "Write the organizer's address first.",
       absent:
         "A letter can only be sent from the live site — there is no server " +
@@ -632,7 +631,7 @@ const EN = {
     announce: {
       title: "Announcement to subscribers",
       explain:
-        "A letter about this trip to everyone subscribed to its direction, " +
+        "A letter about this adventure to everyone subscribed to its direction, " +
         "each in the language they subscribed in. The photograph, the name, " +
         "the dates, the place and a button to the page — nothing else.",
       recipients: (count: number) =>
@@ -661,8 +660,8 @@ const EN = {
         `${count} letters out of the ${limit} a month the EmailJS plan allows, shared with ctmass.com. What is left of it is visible in the EmailJS dashboard.`,
       overLimit:
         "This mailing alone is most of the monthly allowance, which is shared with ctmass.com. Check what is left in the EmailJS dashboard before sending.",
-      saveFirst: "Save and publish the trip first — an announcement is about a page that exists.",
-      draft: "Only a published trip can be announced: the letter leads to its page.",
+      saveFirst: "Save and publish the adventure first — an announcement is about a page that exists.",
+      draft: "Only a published adventure can be announced: the letter leads to its page.",
       noPostal:
         "The sender's postal address is missing. American law requires it in every mailing, so nothing can be sent until it is filled in (Settings, item 4.3 of the plan).",
       unconfigured: "Sending is not set up: the Worker has no EmailJS key.",
@@ -670,11 +669,11 @@ const EN = {
         "A mailing can only be sent from the live site — there is no server behind the panel here.",
       failed: "The mailing stopped. Press again to carry on from where it stopped.",
       closingTab:
-        "Keep this page open while it sends. Closing it stops the mailing; nothing is lost and nobody is written to twice — reopen the trip and carry on.",
+        "Keep this page open while it sends. Closing it stops the mailing; nothing is lost and nobody is written to twice — reopen the adventure and carry on.",
     },
-    showInPast: "Show among past trips",
+    showInPast: "Show among past adventures",
     showInPastHint:
-      "Switched off, the trip will not appear in this tab's “Past trips” block once it is over.",
+      "Switched off, the adventure will not appear in this tab's “Past adventures” block once it is over.",
 
     social: {
       title: "For social networks",
@@ -682,9 +681,9 @@ const EN = {
         "The heading and description shown when the link is sent in Facebook, Telegram or WhatsApp.",
     },
     socialTitle: "Preview heading",
-    socialTitleHint: "Left empty, the trip's title is used.",
+    socialTitleHint: "Left empty, the adventure's title is used.",
     socialDescription: "Preview description",
-    socialDescriptionHint: "Left empty, the subtitle is used.",
+    socialDescriptionHint: "Left empty, the description of the place is used.",
 
     bookingLabels: {
       open: "Open for booking",
@@ -695,7 +694,7 @@ const EN = {
   },
 
   preview: {
-    banner: "Preview — this is how visitors will see the trip.",
+    banner: "Preview — this is how visitors will see the adventure.",
     draft: "A draft; it is not on the site yet.",
     back: "Back to the form",
   },
@@ -708,10 +707,10 @@ const EN = {
     count: (total: number) =>
       `Directions: ${total}. The order here is the order in the site's menu.`,
     hidden: "hidden from the site",
-    noPast: "no past trips",
+    noPast: "no past adventures",
     inSuggestForm: "in the idea form",
     isOther: "“Other” category",
-    collector: "gathers trips with children",
+    collector: "gathers adventures with children",
     edit: "Edit",
     editTitle: "Edit direction",
     createTitle: "New direction",
@@ -728,24 +727,24 @@ const EN = {
     orderHint: "Lower is further left in the “MY INTERESTS” block and higher on the home page.",
     playlist: "YouTube playlist",
     playlistHint: "Optional. Videos from this playlist appear on the tab's page.",
-    showPast: "Show past trips",
+    showPast: "Show past adventures",
     showPastHint:
-      "Switched off, this tab has no “Past trips” block at all, even when there are past trips.",
+      "Switched off, this tab has no “Past adventures” block at all, even when there are past adventures.",
     hide: "Hide the tab from the site",
     hideHint:
-      "The tab disappears from the menu and the home page, but the trips survive and come back with it.",
-    collects: "Gather trips with children from other tabs",
+      "The tab disappears from the menu and the home page, but the adventures survive and come back with it.",
+    collects: "Gather adventures with children from other tabs",
     suggestable: "Offer in the Suggest an Adventure form",
     suggestableHint:
       "Independent of the tab being visible. A direction can be suggestable " +
-      "before it has a single trip — a tab with nothing under it is worse " +
+      "before it has a single adventure — a tab with nothing under it is worse " +
       "than no tab.",
     suggestOther: "This is the “Other” category",
     suggestOtherHint:
       "Whoever picks it is asked to name their own category. Usually only one " +
       "direction has this.",
     collectsHint:
-      "This is how the Son tab works: it shows every trip marked kid-friendly. They are the same trips, not copies.",
+      "This is how the Son tab works: it shows every adventure marked kid-friendly. They are the same adventures, not copies.",
     loadFailed: (detail: string) => `Could not load the directions: ${detail}`,
     saveFailed: (detail: string) => `Could not save: ${detail}`,
     deleteFailed: (detail: string) => `Could not delete: ${detail}`,
@@ -755,16 +754,16 @@ const EN = {
     loading: "Loading the directory…",
     notFound: "Person not found.",
     create: "New person",
-    none: "Nobody yet. People from the directory can be put on any trip without typing them in again.",
+    none: "Nobody yet. People from the directory can be put on any adventure without typing them in again.",
     count: (total: number) =>
-      `People: ${total}. They can be put on any trip without typing them in again.`,
+      `People: ${total}. They can be put on any adventure without typing them in again.`,
     unnamed: "No name",
     edit: "Edit",
     editTitle: "Edit person",
     createTitle: "New person",
     name: "Name",
     role: "Role",
-    roleHint: "How the person is captioned in the “Your crew” block of a trip page.",
+    roleHint: "How the person is captioned in the “Your crew” block of an adventure page.",
     bio: "Bio",
     photo: "Photo",
     loadFailed: (detail: string) => `Could not load the directory: ${detail}`,
@@ -825,7 +824,8 @@ suggestions: {
     source: "Sent from",
     empty: "— not filled in —",
 
-    decision: "What to do with it",
+    decision: "What to do with this adventure",
+    saveStatus: "Set the status",
     status: "Status",
     note: "Note to yourself",
     noteHint: "Only you see it. The author never does.",
@@ -833,26 +833,26 @@ suggestions: {
     noteSaved: "Note saved.",
     statusChanged: "Status changed.",
 
-    approve: "Approve and create the trip",
+    approve: "Approve and create the adventure",
     createTripHint:
-      "Makes a draft in Trips with the fields and the photographs carried across, " +
+      "Makes a draft in Adventures with the fields and the photographs carried across, " +
       "in the language they were written in, and writes to the author: their idea " +
       "is accepted and the panel is where they fill the rest in. The dates are yours to set.",
     photosCarried: (count: number) =>
       count === 1 ? "One photograph carried across." : `${count} photographs carried across.`,
     inviteSent: (to: string) => `The author has been written to at ${to}.`,
     inviteNotSent:
-      "The letter to the author did not go out — send it from the trip, under “Organizer”.",
+      "The letter to the author did not go out — send it from the adventure, under “Organizer”.",
     carryPhotos: "Carry the photographs over",
     carryPhotosHint:
-      "This trip was made before photographs were carried across, and it has none. " +
+      "This adventure was made before photographs were carried across, and it has none. " +
       "They go to the first screen; the cover is the first of them.",
     noPhotosToCarry: "There is nothing to carry: the idea has no uploaded photographs.",
     creating: "Creating…",
-    openTrip: "Open the trip",
-    alreadyCreated: "A trip has already been made from this idea.",
+    openTrip: "Open the adventure",
+    alreadyCreated: "An adventure has already been made from this idea.",
     tripGone:
-      "The trip made from this idea has been deleted. Approving it again makes " +
+      "The adventure made from this idea has been deleted. Approving it again makes " +
       "a new one, photographs and all.",
     created: "A draft was created. The idea is now marked approved.",
 
@@ -861,7 +861,7 @@ suggestions: {
 
     loadFailed: (detail: string) => `Could not load the ideas: ${detail}`,
     saveFailed: (detail: string) => `Could not save: ${detail}`,
-    createFailed: (detail: string) => `Could not create the trip: ${detail}`,
+    createFailed: (detail: string) => `Could not create the adventure: ${detail}`,
   },
 
   applications: {
@@ -873,16 +873,16 @@ suggestions: {
         ? `Applications: ${total}, ${fresh} not decided yet`
         : `Applications: ${total}`,
     filter: "Status",
-    byTrip: "Trip",
-    allTrips: "All trips",
-    unknownTrip: "A trip that is no longer here",
+    byTrip: "Adventure",
+    allTrips: "All adventures",
+    unknownTrip: "An adventure that is no longer here",
     noName: "No name given",
     email: "Email",
     contact: "Phone / messenger",
     city: "Lives in",
     kids: "Children",
     source: "Came from",
-    why: "Why this trip",
+    why: "Why this adventure",
     about: "What they are like to travel with",
     bring: "What they bring",
     accept: "Accept",
@@ -895,7 +895,7 @@ suggestions: {
       declined: "Declined",
     },
     languages: { en: "English", ru: "Russian" },
-    kinds: { trips: "Trips", solutions: "Solutions" },
+    kinds: { trips: "Adventures", solutions: "Solutions" },
     loadFailed: (detail: string) => `Could not load the applications: ${detail}`,
     saveFailed: (detail: string) => `Could not save the decision: ${detail}`,
   },

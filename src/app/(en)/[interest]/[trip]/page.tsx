@@ -5,7 +5,7 @@ import { todayUtc } from "@/lib/content/schedule";
 import { interestLinks } from "@/lib/content/nav";
 import { counterSet } from "@/lib/content/counters";
 import { resolveTrip, withPlaceholder } from "@/lib/content/lookup";
-import { formatDateRange, pick, pickOrOther } from "@/lib/content/trip-view";
+import { formatDateRange, pick, pickList, pickOrOther } from "@/lib/content/trip-view";
 import { publishedTripPaths } from "@/lib/content/visibility";
 import { getSiteContent } from "@/lib/firebase/content";
 import { siteConfig } from "@/lib/site";
@@ -37,7 +37,10 @@ export async function generateMetadata({
 
   const { trip } = found;
   const title = pick(trip.social.title, "en") || pickOrOther(trip.title, "en");
-  const description = pick(trip.social.description, "en") || pick(trip.subtitle, "en");
+  const description =
+    pick(trip.social.description, "en") ||
+    pickList(trip.placeDetails?.paragraphs, "en")[0] ||
+    "";
   const path = `/${interest}/${tripSlug}/`;
 
   // Ш-03: the dates belong in what Facebook shows, not only on the page.

@@ -121,6 +121,41 @@ export function DateField({
   );
 }
 
+/**
+ * A time of day, and nothing without a date beside it.
+ *
+ * `type="time"` rather than a pair of dropdowns: the telephone keyboard it
+ * opens is the one its owner already knows, and it is the control that gets
+ * 12- or 24-hour right for the person's own settings instead of for ours.
+ */
+export function TimeField({
+  label,
+  name,
+  value,
+  onChange,
+  disabled,
+}: {
+  label: string;
+  name: string;
+  value: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <label className="block">
+      <Label>{label}</Label>
+      <input
+        name={name}
+        type="time"
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+        className={`${fieldClass} [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-70 [&::-webkit-calendar-picker-indicator]:invert`}
+      />
+    </label>
+  );
+}
+
 export function SelectField({
   label,
   name,

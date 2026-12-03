@@ -78,12 +78,12 @@
         "ru": "Son"
       },
       "description": {
-        "en": "Trips with kids. I travel with my son Stephan — bring yours too. Every kid-friendly trip from all sections, in one place.",
-        "ru": "Поездки с детьми. Я путешествую с сыном Стефаном — берите своих. Все поездки с детьми из всех разделов, собранные в одном месте."
+        "en": "Adventures with kids. I travel with my son Stephan — bring yours too. Every kid-friendly adventure from all sections, in one place.",
+        "ru": "Приключения с детьми. Я путешествую с сыном Стефаном — берите своих. Все приключения с детьми из всех разделов, собранные в одном месте."
       },
       "tileCaption": {
-        "en": "Trips with kids",
-        "ru": "Поездки с детьми"
+        "en": "Adventures with kids",
+        "ru": "Приключения с детьми"
       },
       "order": 4,
       "showPastTrips": true,

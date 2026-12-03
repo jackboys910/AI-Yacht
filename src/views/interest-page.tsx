@@ -15,13 +15,13 @@ import { pick, pickOrOther } from "@/lib/content/trip-view";
 import type { SiteChrome } from "./trip-page";
 
 const COPY = {
-  upcoming: { en: "Upcoming trips", ru: "Ближайшие поездки" },
-  past: { en: "Past trips", ru: "Прошедшие поездки" },
-  show: { en: "Show past trips", ru: "Показать прошедшие" },
-  hide: { en: "Hide past trips", ru: "Скрыть прошедшие" },
+  upcoming: { en: "Upcoming adventures", ru: "Ближайшие приключения" },
+  past: { en: "Past adventures", ru: "Прошедшие приключения" },
+  show: { en: "Show past adventures", ru: "Показать прошедшие" },
+  hide: { en: "Hide past adventures", ru: "Скрыть прошедшие" },
   soon: {
-    en: "New trips coming soon. Subscribe and be the first to know.",
-    ru: "Скоро новые поездки. Подпишитесь, и узнаете первым.",
+    en: "New adventures coming soon. Subscribe and be the first to know.",
+    ru: "Скоро новые приключения. Подпишитесь, и узнаете первым.",
   },
 } as const;
 

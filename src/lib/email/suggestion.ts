@@ -70,8 +70,8 @@ export function buildSuggestionOwnerEmail(data: SuggestionEmailData): OutgoingEm
     preheader: `${who} suggests: ${data.title}`,
     brand: "NAZAROV.NET",
     kicker: "Suggest an Adventure",
-    title: "A new trip idea",
-    subtitle: "Somebody wants to put a trip together. It is waiting in the panel.",
+    title: "A new adventure idea",
+    subtitle: "Somebody wants to put an adventure together. It is waiting in the panel.",
     rowsLabel: "The idea",
     rows: [
       { label: "Title", value: data.title },
@@ -104,16 +104,16 @@ export function buildSuggestionOwnerEmail(data: SuggestionEmailData): OutgoingEm
     // panel reads that parameter on load, so the owner lands on the list of
     // ideas instead of on the trips he was not looking for.
     button: {
-      label: "Open Trip ideas",
+      label: "Open Adventure ideas",
       href: `${siteConfig.url}/admin/?view=suggestions`,
     },
     calloutHtml:
-      `There you can read it in full, change its status or turn it into a draft trip. ` +
+      `There you can read it in full, change its status or turn it into a draft adventure. ` +
       `Replying to this letter goes straight to <strong>${esc(data.email)}</strong>.`,
   };
 
   return {
-    subject: `nazarov.net · New trip idea from ${who} — ${data.title}`,
+    subject: `nazarov.net · New adventure idea from ${who} — ${data.title}`,
     html: renderEmailHtml(content),
     text: renderEmailText(content),
     fromName: "nazarov.net",
@@ -160,9 +160,9 @@ export function buildSuggestionAuthorEmail(data: SuggestionEmailData): OutgoingE
       emptyText: ru ? "— не заполнено —" : "— nothing written —",
     },
     calloutHtml: ru
-      ? "Если идея подойдёт, мы обсудим детали и вы сможете вести эту поездку сами — " +
+      ? "Если идея подойдёт, мы обсудим детали и вы сможете вести это приключение сами — " +
         "в сообществе это роль <strong>организатора</strong>."
-      : "If it fits, we will work out the details and you can run the trip yourself — " +
+      : "If it fits, we will work out the details and you can run the adventure yourself — " +
         "in this community that role is called <strong>organizer</strong>.",
   };
 

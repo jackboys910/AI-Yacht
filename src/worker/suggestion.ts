@@ -90,6 +90,19 @@ const coordinate = (value: unknown, limit: number): number | undefined =>
 const isoDate = (value: unknown): string | undefined =>
   typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
 
+/**
+ * "18:00" and nothing else.
+ *
+ * The browser's own time control produces exactly this, and anything that
+ * does not is somebody talking to the endpoint directly. The hour is
+ * printed in the owner's letter, so a line of text here would be a line of
+ * text in his inbox.
+ */
+const clockTime = (value: unknown): string | undefined =>
+  typeof value === "string" && /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(value)
+    ? value
+    : undefined;
+
 interface Submission {
   interestId: string;
   categoryOther?: string;
@@ -101,6 +114,8 @@ interface Submission {
   when?: string;
   whenFrom?: string;
   whenTo?: string;
+  whenFromTime?: string;
+  whenToTime?: string;
   budget?: string;
   groupSize?: string;
   experienceLevel?: string;
@@ -144,6 +159,8 @@ function read(raw: unknown): Submission | string {
     when: clip(body.when, LIMITS.when) || undefined,
     whenFrom: isoDate(body.whenFrom),
     whenTo: isoDate(body.whenTo),
+    whenFromTime: clockTime(body.whenFromTime),
+    whenToTime: clockTime(body.whenToTime),
     budget: clip(body.budget, LIMITS.budget) || undefined,
     groupSize: clip(body.groupSize, LIMITS.groupSize) || undefined,
     experienceLevel: LEVELS.includes(level) ? level : undefined,
@@ -211,6 +228,8 @@ export async function suggestion(request: Request, env: Env): Promise<Response> 
       when: parsed.when,
       whenFrom: parsed.whenFrom,
       whenTo: parsed.whenTo,
+      whenFromTime: parsed.whenFromTime,
+      whenToTime: parsed.whenToTime,
       budget: parsed.budget,
       groupSize: parsed.groupSize,
       experienceLevel: parsed.experienceLevel,

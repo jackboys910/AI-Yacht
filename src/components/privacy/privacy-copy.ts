@@ -50,12 +50,12 @@ export const privacyCopy = {
       ],
       list: [
         {
-          en: "**Subscribing**, or pressing “I'm interested” on a trip — your email address, the directions you chose and the language of the site you were on.",
-          ru: "**Подписка** или кнопка «I'm interested» на поездке — адрес почты, выбранные направления и язык сайта, на котором вы были.",
+          en: "**Subscribing**, or pressing “I'm interested” on an adventure — your email address, the directions you chose and the language of the site you were on.",
+          ru: "**Подписка** или кнопка «I'm interested» на приключении — адрес почты, выбранные направления и язык сайта, на котором вы были.",
         } satisfies Text,
         {
-          en: "**Applying to a trip** — your name, email, where you live, a phone or messenger if you give one, links to your social profiles if you give them, and what you wrote about yourself. This is read by the person organising that trip, because they decide who comes.",
-          ru: "**Заявка на поездку** — имя, почта, откуда вы, телефон или мессенджер, если указали, ссылки на соцсети, если дали, и то, что вы написали о себе. Это читает тот, кто ведёт поездку: он и решает, кто едет.",
+          en: "**Applying to an adventure** — your name, email, where you live, a phone or messenger if you give one, links to your social profiles if you give them, and what you wrote about yourself. This is read by the person organising that adventure, because they decide who comes.",
+          ru: "**Заявка на приключение** — имя, почта, откуда вы, телефон или мессенджер, если указали, ссылки на соцсети, если дали, и то, что вы написали о себе. Это читает тот, кто ведёт приключение: он и решает, кто едет.",
         } satisfies Text,
         {
           en: "**Suggesting an adventure** — the idea itself and how to reach you about it.",
@@ -75,8 +75,8 @@ export const privacyCopy = {
       title: { en: "What it is used for", ru: "Для чего это нужно" } satisfies Text,
       paragraphs: [
         {
-          en: "To answer you, to send you the announcements you subscribed to, and to decide together who goes on a trip. That is the whole list. Your address is never passed to another company to write to you, and there is no advertising sent by email.",
-          ru: "Чтобы вам ответить, присылать анонсы, на которые вы подписались, и вместе решить, кто едет в поездку. Это весь список. Ваш адрес не передаётся другой компании для писем вам, и рекламы по почте мы не рассылаем.",
+          en: "To answer you, to send you the announcements you subscribed to, and to decide together who goes on an adventure. That is the whole list. Your address is never passed to another company to write to you, and there is no advertising sent by email.",
+          ru: "Чтобы вам ответить, присылать анонсы, на которые вы подписались, и вместе решить, кто едет в приключение. Это весь список. Ваш адрес не передаётся другой компании для писем вам, и рекламы по почте мы не рассылаем.",
         } satisfies Text,
       ],
     },
@@ -90,8 +90,8 @@ export const privacyCopy = {
       ],
       list: [
         {
-          en: "**Google Firebase** — the database, the photographs and the sign-in for the people who run trips. Everything you fill in is stored there.",
-          ru: "**Google Firebase** — база, фотографии и вход для тех, кто ведёт поездки. Всё, что вы заполняете, хранится там.",
+          en: "**Google Firebase** — the database, the photographs and the sign-in for the people who run adventures. Everything you fill in is stored there.",
+          ru: "**Google Firebase** — база, фотографии и вход для тех, кто ведёт приключения. Всё, что вы заполняете, хранится там.",
         } satisfies Text,
         {
           en: "**Cloudflare** — serves the pages and runs the small piece of server code behind the forms. Its Turnstile check is what tells a person from a robot, and it looks at the browser rather than at you.",
@@ -136,8 +136,8 @@ export const privacyCopy = {
       title: { en: "How long it is kept", ru: "Сколько это хранится" } satisfies Text,
       paragraphs: [
         {
-          en: "A subscription is kept until you end it. An application or an idea is kept as the record of a trip that happened — ask and it is deleted. A Solutions enquiry is kept while the project is being discussed and for as long as the law requires after it.",
-          ru: "Подписка — пока вы её не прекратите. Заявка или идея — как запись о состоявшейся поездке; попросите, и мы её удалим. Заявка на разработку — пока обсуждается проект и столько после, сколько требует закон.",
+          en: "A subscription is kept until you end it. An application or an idea is kept as the record of an adventure that happened — ask and it is deleted. A Solutions enquiry is kept while the project is being discussed and for as long as the law requires after it.",
+          ru: "Подписка — пока вы её не прекратите. Заявка или идея — как запись о состоявшемся приключении; попросите, и мы её удалим. Заявка на разработку — пока обсуждается проект и столько после, сколько требует закон.",
         } satisfies Text,
       ],
     },
@@ -158,8 +158,8 @@ export const privacyCopy = {
       title: { en: "Children", ru: "Дети" } satisfies Text,
       paragraphs: [
         {
-          en: "Some trips are for families and children come on them, but the forms are for the adult organising that. Nothing here is addressed to a child, and we do not knowingly collect anything from one.",
-          ru: "Некоторые поездки семейные, и дети в них едут, но формы — для взрослого, который это организует. Ничего на сайте не адресовано ребёнку, и мы сознательно не собираем данные детей.",
+          en: "Some adventures are for families and children come on them, but the forms are for the adult organising that. Nothing here is addressed to a child, and we do not knowingly collect anything from one.",
+          ru: "Некоторые приключения семейные, и дети в них едут, но формы — для взрослого, который это организует. Ничего на сайте не адресовано ребёнку, и мы сознательно не собираем данные детей.",
         } satisfies Text,
       ],
     },

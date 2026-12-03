@@ -52,7 +52,7 @@ export async function run({ browser, base, run: report }) {
   const leaked = await pageText(stranger, "body");
   report.check("А-01", "без входа видна только форма входа", closed);
   report.check("А-01", "без входа не видно ни поездок, ни подписчиков",
-    !/Subscribers|Подписчики|New trip|Новая поездка/.test(leaked));
+    !/Subscribers|Подписчики|New adventure|Новое приключение/.test(leaked));
   await stranger.context().close();
 
   const page = await openPage(browser, { viewport: DESKTOP });
@@ -62,16 +62,16 @@ export async function run({ browser, base, run: report }) {
   report.group("Язык панели");
   await page.waitForTimeout(1500);
   const opening = await pageText(page, "body");
-  report.check("С-13", "панель открывается на английском", /Trips|Subscribers|Settings/.test(opening));
+  report.check("С-13", "панель открывается на английском", /Adventures|Subscribers|Settings/.test(opening));
 
   const toRussian = page.getByRole("button", { name: /^RU$/ }).first();
   if ((await toRussian.count()) > 0) {
     await toRussian.click();
     await page.waitForTimeout(1200);
-    report.check("С-13", "панель переключается на русский", /Поездки|Подписчики|Настройки/.test(await pageText(page, "body")));
+    report.check("С-13", "панель переключается на русский", /Приключения|Подписчики|Настройки/.test(await pageText(page, "body")));
     await page.reload({ waitUntil: "load" });
     await page.waitForTimeout(3000);
-    report.check("С-13", "выбор языка запоминается", /Поездки|Подписчики|Настройки/.test(await pageText(page, "body")));
+    report.check("С-13", "выбор языка запоминается", /Приключения|Подписчики|Настройки/.test(await pageText(page, "body")));
     // Back to English: the rest of the suite reads English labels.
     await page.getByRole("button", { name: /^EN$/ }).first().click();
     await page.waitForTimeout(1200);
@@ -120,7 +120,7 @@ export async function run({ browser, base, run: report }) {
   report.check("С-07", "очередь идей отдельная и не на сайте",
     /idea|Idea|идея|Идеи|queue|moderation|Nothing/i.test(queue));
   report.check("С-08", "из идеи делается черновик поездки",
-    /draft|черновик|Create a trip|Создать поездку|Approve|Одобрить/i.test(queue),
+    /draft|черновик|create the adventure|создать приключение|Approve|Одобрить/i.test(queue),
     queue.slice(0, 120));
 
   // The decision, where it can be found. It used to sit under the note to
@@ -134,7 +134,7 @@ export async function run({ browser, base, run: report }) {
     const order = await page.evaluate(() => {
       const text = (one) => (one.textContent || "").trim();
       const decide = [...document.querySelectorAll("button")].find((one) =>
-        /Approve|Одобрить|Open the trip|Открыть поездку/i.test(text(one)));
+        /Approve|Одобрить|Open the adventure|Открыть приключение/i.test(text(one)));
       const reading = [...document.querySelectorAll("h3")].find((one) =>
         /The idea|Идея|Who sent it|Кто прислал/i.test(text(one)));
       if (!decide || !reading) return null;
@@ -186,7 +186,7 @@ export async function run({ browser, base, run: report }) {
   const applications = await pageText(page, "body");
   report.check("А-17", "список заявок открывается", applications.length > 80);
   report.check("А-17", "заявки сгруппированы по поездкам",
-    /trip|поездк|No applications|Заявок пока/i.test(applications));
+    /adventure|приключен|No applications|Заявок пока/i.test(applications));
   report.skip("А-17", "письмо о новой заявке на support@ctmass.com", "письмо уходит почтовой службой — проверяется с ящика");
 
   // ——— a draft trip: the whole of §7.1 ————————————————————————
@@ -215,7 +215,6 @@ export async function run({ browser, base, run: report }) {
     report.check("А-03", "в форме нет переключателя языка содержимого",
       (await page.locator('[role=group][aria-label="Content language"], [role=group][aria-label="Язык содержимого"]').count()) === 0);
 
-    await page.locator("#trip-subtitle").fill("Suite subtitle");
     await page.waitForTimeout(1200);
     // What the form refuses to publish, in its own words: the list inside the
     // alert, not the whole page — the page mentions seats and places in its
@@ -315,17 +314,19 @@ export async function run({ browser, base, run: report }) {
       report.check("П-06", "незаполненный блок не выводится",
         !/Day by day|Route map|День за днём|Карта маршрута/i.test(bare),
         "у черновика заполнены только название и даты");
-      // The Russian half of the same draft: the subtitle was filled in English
-      // only, so the Russian page must show the English line rather than an
-      // empty frame. That is the whole promise of fill-locales.ts, checked on
-      // the page component itself.
+      // The Russian half of the same draft. Until 03.12.2026 the probe was
+      // the subtitle, filled in English only; the field is gone, and every
+      // other one is translated on save, so there is no English-only line
+      // left to look for. What fill-locales.ts still promises is that the
+      // Russian page is the page and not an empty frame, and that is what is
+      // checked.
       const toRu = page.locator("div.fixed.inset-0 div[role=group] button", { hasText: /^RU$/ }).first();
       if ((await toRu.count()) > 0) {
         await toRu.click();
         await page.waitForTimeout(1200);
         const russian = await pageText(page, "body");
-        report.check("П-08", "на русской версии вместо пустоты — английский текст",
-          russian.includes("Suite subtitle"),
+        report.check("П-08", "русская версия черновика не пустая",
+          russian.includes("Проверка набора") || /Nowhere|Нигде/.test(russian),
           russian.slice(0, 80));
       }
       await page.getByRole("button", { name: /Back to the form|Вернуться к форме/ }).first().click();

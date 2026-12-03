@@ -1,14 +1,14 @@
 export const en = {
   meta: {
     home: {
-      title: "Nazarov — sailing, snowboarding and skydiving trips in small groups",
+      title: "Nazarov — sailing, snowboarding and skydiving adventures in small groups",
       description:
-        "Small-group sailing, snowboarding, skydiving and kid-friendly trips across the US and beyond. See what is coming up and join the crew.",
+        "Small-group sailing, snowboarding, skydiving and kid-friendly adventures across the US and beyond. See what is coming up and join the crew.",
     },
     about: {
       title: "About Nazarov.net — a community, not a business",
       description:
-        "Why this community exists, what the letter S stands for, how to follow a direction, join a trip or suggest your own — and why all of it is free.",
+        "Why this community exists, what the letter S stands for, how to follow a direction, join an adventure or suggest your own — and why all of it is free.",
     },
     story: {
       title: "Story — our family, our history",
@@ -18,12 +18,12 @@ export const en = {
     suggest: {
       title: "Suggest an Adventure — Nazarov.net",
       description:
-        "Propose a trip, an event or a project and gather people around it. No dates or prices needed yet; one person reads every idea.",
+        "Propose an adventure, an event or a project and gather people around it. No dates or prices needed yet; one person reads every idea.",
     },
     calendar: {
-      title: "Calendar — every trip on Nazarov.net, month by month",
+      title: "Calendar — every adventure on Nazarov.net, month by month",
       description:
-        "Every trip on the site on one calendar: sailing, snowboarding, skydiving and family trips, what is coming up and what has already happened.",
+        "Every adventure on the site on one calendar: sailing, snowboarding, skydiving and family adventures, what is coming up and what has already happened.",
     },
     privacy: {
       title: "Privacy Policy — Nazarov.net",

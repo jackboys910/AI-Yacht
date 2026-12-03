@@ -46,7 +46,7 @@ export function buildApplicationOwnerEmail(
   const who = data.name.trim() || "Someone";
 
   const story = [
-    data.why?.trim() && `Why this trip:\n${data.why.trim()}`,
+    data.why?.trim() && `Why this adventure:\n${data.why.trim()}`,
     data.about?.trim() && `What they are like to travel with:\n${data.about.trim()}`,
     data.bring?.trim() && `What they bring:\n${data.bring.trim()}`,
   ].filter((line): line is string => Boolean(line));
@@ -54,14 +54,14 @@ export function buildApplicationOwnerEmail(
   const content: EmailContent = {
     preheader: `${who} wants to come on ${data.tripTitle}`,
     brand: "NAZAROV.NET",
-    kicker: forOrganizer ? "Your trip" : "Trip application",
+    kicker: forOrganizer ? "Your adventure" : "Adventure application",
     title: "Somebody wants to come",
     subtitle: forOrganizer
-      ? `An application to the trip you are running. It is in the panel as well.`
+      ? `An application to the adventure you are running. It is in the panel as well.`
       : "The application is waiting in the panel.",
     rowsLabel: "Who applied",
     rows: [
-      { label: "Trip", value: data.tripTitle },
+      { label: "Adventure", value: data.tripTitle },
       { label: "Dates", value: data.tripDates ?? "" },
       { label: "Name", value: data.name },
       { label: "Email", value: data.email, href: `mailto:${data.email}` },
@@ -121,7 +121,7 @@ export function buildApplicationReceiptEmail(
         : "I read these myself and will answer within 24 hours.",
     rowsLabel: ru ? "О чём заявка" : "What you applied for",
     rows: [
-      { label: ru ? "Поездка" : "Trip", value: data.tripTitle },
+      { label: ru ? "Приключение" : "Adventure", value: data.tripTitle },
       { label: ru ? "Даты" : "Dates", value: data.tripDates ?? "" },
       { label: ru ? "Ваша почта" : "Your email", value: data.email },
     ],

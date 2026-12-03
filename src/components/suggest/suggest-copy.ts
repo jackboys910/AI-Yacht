@@ -21,8 +21,8 @@ export const suggestCopy = {
   meta: {
     title: t("Suggest an Adventure", "Предложите приключение"),
     description: t(
-      "Propose a trip, an event or a project, and gather people around it. Free, like everything here.",
-      "Предложите поездку, событие или проект и соберите вокруг людей. Бесплатно, как и всё здесь.",
+      "Propose an adventure, an event or a project, and gather people around it. Free, like everything here.",
+      "Предложите приключение, событие или проект и соберите вокруг людей. Бесплатно, как и всё здесь.",
     ),
   },
 
@@ -35,12 +35,12 @@ export const suggestCopy = {
         "details together and you run it yourself.",
       "Чтобы что-то начать, не нужно быть организатором. Опишите, что хотите " +
         "сделать и с кем, — если идея подойдёт, детали обсудим вместе, а вести " +
-        "поездку будете вы сами.",
+        "приключение будете вы сами.",
     ),
     points: [
       t("No dates or prices needed yet.", "Даты и цены пока не нужны."),
       t("One person reads these — not a form inbox.", "Это читает человек, а не папка «входящие»."),
-      t("Approved, and the panel for your trip is yours.", "Если одобрим, панель этой поездки станет вашей."),
+      t("Approved, and the panel for your adventure is yours.", "Если одобрим, панель этого приключения станет вашей."),
     ],
   },
 
@@ -68,7 +68,7 @@ export const suggestCopy = {
     placeOnMap: t("Choose on the map", "Выбрать на карте"),
     placeHideMap: t("Hide the map", "Скрыть карту"),
     placeSearch: t("Find a place", "Найти место"),
-    placeSearchPlaceholder: t("Lofoten, Norway", "Лофотены, Норвегия"),
+    placeSearchPlaceholder: t("Northampton, MA", "Northampton, MA"),
     placeSearching: t("Searching…", "Ищем…"),
     placeNothing: t("Nothing found. Try a town or a region.", "Ничего не нашлось. Попробуйте город или регион."),
     placeDrag: t(
@@ -86,9 +86,10 @@ export const suggestCopy = {
     when: t("When, roughly", "Когда примерно"),
     whenFrom: t("From", "С"),
     whenTo: t("To", "По"),
+    whenTime: t("Time", "Время"),
     whenHint: t(
-      "Leave both empty if the dates are still open — the idea does not need them.",
-      "Оставьте пустыми, если даты ещё не определились, — идее они не нужны.",
+      "Leave both empty if the dates are still open — the idea does not need them. The time is optional too.",
+      "Оставьте пустыми, если даты ещё не определились, — идее они не нужны. Время тоже можно не указывать.",
     ),
 
     budget: t("Budget per person", "Бюджет на человека"),
@@ -113,16 +114,16 @@ export const suggestCopy = {
     email: t("Email", "Почта"),
     emailPlaceholder: t("you@example.com", "you@example.com"),
     emailHint: t(
-      "Questions, the decision and — if it goes ahead — access to your trip all come here.",
-      "Сюда придут вопросы, решение и, если всё сложится, доступ к вашей поездке.",
+      "Questions, the decision and — if it goes ahead — access to your adventure all come here.",
+      "Сюда придут вопросы, решение и, если всё сложится, доступ к вашему приключению.",
     ),
 
     facebook: t("Facebook", "Facebook"),
     instagram: t("Instagram", "Instagram"),
     socialHint: t(
-      "Not required, but asked for a reason: trips are small, and knowing who " +
+      "Not required, but asked for a reason: adventures are small, and knowing who " +
         "is proposing one is how the group stays a group.",
-      "Не обязательно, но просим не из любопытства: поездки маленькие, и знать, " +
+      "Не обязательно, но просим не из любопытства: приключения маленькие, и знать, " +
         "кто их предлагает, — это то, что держит группу группой.",
     ),
 
@@ -156,9 +157,9 @@ export const suggestCopy = {
     photosFailed: t("It did not upload. Try once more.", "Не загрузилось. Попробуйте ещё раз."),
     photosHint: t(
       "Up to five — straight from your phone or your computer. They are shown to " +
-        "the owner and to nobody else. Real photographs come later, when the trip is made.",
+        "the owner and to nobody else. Real photographs come later, when the adventure is made.",
       "До пяти штук — прямо с телефона или с компьютера. Их увидит владелец сайта " +
-        "и больше никто. Настоящие фотографии появятся позже, когда поездка будет собрана.",
+        "и больше никто. Настоящие фотографии появятся позже, когда приключение будет собрано.",
     ),
 
     submit: t("Send the idea", "Отправить идею"),
@@ -192,8 +193,8 @@ export const suggestCopy = {
       t("It gets read and, if anything is unclear, we ask.", "Её прочитают и, если что-то непонятно, спросят."),
       t("If it fits, we work out the dates, the route and the price together.", "Если идея подойдёт, вместе определим даты, маршрут и цену."),
       t(
-        "The trip goes on the site, and you get the panel for it — yours alone.",
-        "Поездка появится на сайте, а вы получите панель для неё — только для неё.",
+        "The adventure goes on the site, and you get the panel for it — yours alone.",
+        "Приключение появится на сайте, а вы получите панель для него — только для него.",
       ),
     ],
     home: t("Back to the home page", "На главную"),

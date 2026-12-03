@@ -26,12 +26,12 @@ export const subscribeCopy = {
   strip: {
     kicker: { en: "Stay in the loop", ru: "Будьте в курсе" } satisfies Text,
     heading: {
-      en: "The trips fill up from this list",
-      ru: "Места в поездках разбирают по этому списку",
+      en: "The adventures fill up from this list",
+      ru: "Места в приключениях разбирают по этому списку",
     } satisfies Text,
     text: {
-      en: "One email and nothing else — no phone, no account. A letter goes out when a new trip opens in the directions you choose.",
-      ru: "Только почта — ни телефона, ни регистрации. Письмо уходит, когда открывается новая поездка по выбранным направлениям.",
+      en: "One email and nothing else — no phone, no account. A letter goes out when a new adventure opens in the directions you choose.",
+      ru: "Только почта — ни телефона, ни регистрации. Письмо уходит, когда открывается новое приключение по выбранным направлениям.",
     } satisfies Text,
   },
 
@@ -56,8 +56,8 @@ export const subscribeCopy = {
       ru: "Выберите хотя бы одно направление.",
     } satisfies Text,
     consent: {
-      en: "Yes, write to me about new trips. The address is used for this and nothing else.",
-      ru: "Да, пишите мне о новых поездках. Адрес используется только для этого.",
+      en: "Yes, write to me about new adventures. The address is used for this and nothing else.",
+      ru: "Да, пишите мне о новых приключениях. Адрес используется только для этого.",
     } satisfies Text,
     consentNote: {
       en: "One line in reply takes you off the list, any time.",

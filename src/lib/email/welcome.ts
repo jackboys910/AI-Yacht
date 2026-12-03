@@ -56,12 +56,12 @@ const key = data.manageKey;
 
   const body = ru
     ? [
-        "Что будет приходить: письмо, когда открывается новая поездка по выбранным направлениям. Обычно это несколько писем в год — столько, сколько поездок.",
+        "Что будет приходить: письмо, когда открывается новое приключение по выбранным направлениям. Обычно это несколько писем в год — столько, сколько приключений.",
         "Чего не будет: рекламы, чужих рассылок и передачи адреса кому бы то ни было. Телефон у вас никто не спросит.",
         leaving,
       ].join("\n\n")
     : [
-        "What arrives: a letter when a new trip opens in the directions you picked. That is a handful of letters a year — as many as there are trips.",
+        "What arrives: a letter when a new adventure opens in the directions you picked. That is a handful of letters a year — as many as there are adventures.",
         "What does not: advertising, other people's mailings, and your address going anywhere else. Nobody will ask you for a phone number.",
         leaving,
       ].join("\n\n");
@@ -78,8 +78,8 @@ const key = data.manageKey;
         ? "Адрес уже был в списке — направления обновлены."
         : "The address was already on the list — the directions are updated."
       : ru
-        ? "Теперь вы узнаете о новой поездке раньше остальных."
-        : "You will hear about a new trip before anybody else does.",
+        ? "Теперь вы узнаете о новом приключении раньше остальных."
+        : "You will hear about a new adventure before anybody else does.",
     rowsLabel: ru ? "Ваша подписка" : "Your subscription",
     rows: [
       { label: ru ? "Направления" : "Directions", value: list },
@@ -94,12 +94,12 @@ const key = data.manageKey;
       emptyText: "",
     },
     calloutHtml: ru
-      ? "Есть идея поездки, которой здесь не хватает? На сайте есть форма " +
-        "<strong>Suggest an Adventure</strong> — если идея подойдёт, вести эту " +
-        "поездку будете вы сами."
-      : "Got a trip in mind that is missing here? The site has a " +
+      ? "Есть идея приключения, которой здесь не хватает? На сайте есть форма " +
+        "<strong>Suggest an Adventure</strong> — если идея подойдёт, вести это " +
+        "приключение будете вы сами."
+      : "Got an adventure in mind that is missing here? The site has a " +
         "<strong>Suggest an Adventure</strong> form — and if the idea fits, you " +
-        "are the one who runs that trip.",
+        "are the one who runs that adventure.",
     // Н-09: the way out and the sender's address, in this letter as in
     // every other one that goes to a list.
     footer: key
@@ -127,8 +127,8 @@ const key = data.manageKey;
 
   return {
     subject: ru
-      ? "nazarov.net · Вы подписались на новости о поездках"
-      : "nazarov.net · You are on the trip list",
+      ? "nazarov.net · Вы подписались на новости о приключениях"
+      : "nazarov.net · You are on the adventure list",
     html: renderEmailHtml(content),
     text: renderEmailText(content),
     fromName: "nazarov.net",
